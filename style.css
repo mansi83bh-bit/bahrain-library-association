@@ -634,3 +634,16 @@ footer ul a:hover{color:var(--peach)}
 .ev-note,.ev-src{font-size:.92rem;color:var(--muted)}
 .ev-note a,.ev-src a{color:var(--green-dark);font-weight:700}
 .story .go{text-decoration:none}
+
+/* ===== homepage mixed latest news & events ===== */
+.mix-feed{padding:72px 0}
+.mix-actions{display:flex;gap:12px;flex-wrap:wrap}
+.mix-grid{align-items:stretch}
+.mix-card .mix-link{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.mix-card .ph img{width:100%;height:200px;object-fit:cover;display:block}
+.mix-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.mix-badge-event{background:#E7F5EC;color:#04603A}
+.mix-badge-news{background:#E7F5EC;color:#04603A}
+.mix-badge-greet{background:#FDEBDD;color:#9A4A08}
+.mix-card h3{font-size:1.08rem}
+@media(max-width:640px){.mix-feed{padding:52px 0}.mix-actions .btn{flex:1 1 100%}}
