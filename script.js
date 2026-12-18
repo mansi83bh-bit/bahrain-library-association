@@ -1,0 +1,322 @@
+
+(function(){
+  "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- ticker ---------- */
+  var topics = ["الذكاء الاصطناعي في المكتبات","الفهرسة والتصنيف","إدارة مصادر التعلم","المكتبات المدرسية","الأرشفة الرقمية","الوعي المعلوماتي","حفظ التراث الوثائقي","خدمات المستفيدين","المستودعات الرقمية","أخلاقيات المهنة"];
+  var track = $("#tickerTrack");
+  var half = topics.map(function(t){ return "<span>"+t+" <i></i></span>"; }).join("");
+  if(track) track.innerHTML = half + half;
+
+  /* ---------- drawer ---------- */
+  var drawer = $("#drawer"), burger = $("#burger");
+  function openDrawer(){ drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false"); burger.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; $("#drawerClose").focus(); }
+  function closeDrawer(){ drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); burger.setAttribute("aria-expanded","false"); document.body.style.overflow=""; }
+  burger.addEventListener("click", openDrawer);
+  $("#drawerClose").addEventListener("click", closeDrawer);
+  drawer.addEventListener("click", function(e){ if(e.target === drawer) closeDrawer(); });
+  $$("#drawer a").forEach(function(a){ a.addEventListener("click", closeDrawer); });
+
+  /* ---------- toast ---------- */
+  var toast = $("#toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3600);
+  }
+  $$("[data-soon]").forEach(function(b){
+    b.addEventListener("click", function(){ showToast("صفحة تجريبية في النموذج الأولي — تُبنى كاملة في النسخة النهائية."); });
+  });
+
+  /* ---------- data ---------- */
+  var resources = [
+    {kind:"tool", kindLabel:"أداة عملية", title:"حاسبة كتر المؤلف", desc:"احسب رقم كتر للمؤلفين العرب وفق جدول جامعة بيروت الأمريكية، مع خطوات الحساب ونسخ فوري للنتيجة.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/cutter-author/", cta:"افتح الحاسبة"},
+    {kind:"guide", kindLabel:"دليل إرشادي", title:"دليل الفهرسة الوصفية وفق RDA بالعربية", desc:"شرح مبسط ومحدث لقواعد الفهرسة الوصفية مع أمثلة عربية تطبيقية على الكتب والدوريات والموارد الرقمية.", meta:"PDF · 48 صفحة", cta:"اطّلع على الدليل"},
+    {kind:"video", kindLabel:"محاضرة مسجلة", title:"الذكاء الاصطناعي في خدمات المراجع والبحث", desc:"تسجيل محاضرة الجمعية حول توظيف أدوات الذكاء الاصطناعي في الرد على استفسارات المستفيدين بضوابط مهنية.", meta:"فيديو · 55 دقيقة", cta:"شاهد المحاضرة"},
+    {kind:"study", kindLabel:"دراسة", title:"واقع المكتبات المدرسية في البحرين وآفاق تطويرها", desc:"دراسة ميدانية ترصد البنية والخدمات وكفاءات أخصائيي مصادر التعلم، وتقدم توصيات عملية قابلة للتنفيذ.", meta:"بحث محكّم · 2026", cta:"اقرأ الدراسة"},
+    {kind:"guide", kindLabel:"دليل إرشادي", title:"دليل إنشاء المستودعات الرقمية المؤسسية", desc:"خطوات عملية لبناء مستودع رقمي: اختيار المنصة، سياسات الإيداع، حقوق الملكية، والحفظ طويل الأمد.", meta:"PDF · 36 صفحة", cta:"اطّلع على الدليل"},
+    {kind:"tool", kindLabel:"أداة عملية", title:"تنزيل شهادات حضور المحاضرات والورش", desc:"اكتب اسمك كما تريده أن يظهر على الشهادة، ونزّلها مباشرة بصيغة صورة أو PDF من هاتفك أو حاسوبك.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/certificate-download/", cta:"نزّل شهادتك"},
+    {kind:"study", kindLabel:"دراسة", title:"الوعي المعلوماتي لدى طلبة المدارس الثانوية", desc:"قياس مهارات البحث والتقييم النقدي للمصادر لدى الطلبة، ودور أخصائي مصادر التعلم في تنميتها.", meta:"بحث محكّم · 2025", cta:"اقرأ الدراسة"},
+    {kind:"video", kindLabel:"محاضرة مسجلة", title:"حفظ التراث الوثائقي ورقمنة المجموعات النادرة", desc:"محاضرة متخصصة في معايير الرقمنة والميتاداتا وخطط الحفظ الرقمي للمخطوطات والوثائق التاريخية.", meta:"فيديو · 47 دقيقة", cta:"شاهد المحاضرة"},
+    {kind:"guide", kindLabel:"دليل إرشادي", title:"دليل تسويق خدمات المكتبات عبر وسائل التواصل", desc:"أفكار وخطط محتوى عملية لرفع حضور مكتبتك رقميًا والوصول إلى المستفيدين بفاعلية.", meta:"PDF · 28 صفحة", cta:"اطّلع على الدليل"}
+  ];
+
+  var resGrid = $("#resGrid"), resEmpty = $("#resEmpty"), resCount = $("#resCount");
+  var activeFilter = "all", searchTerm = new URLSearchParams(window.location.search).get("q") || "";
+
+  function renderResources(){
+    if(!resGrid) return;
+    var shown = 0;
+    resGrid.innerHTML = resources.map(function(r, i){
+      var matchKind = activeFilter === "all" || r.kind === activeFilter;
+      var matchText = !searchTerm || (r.title + " " + r.desc + " " + r.kindLabel).indexOf(searchTerm) !== -1;
+      var visible = matchKind && matchText;
+      if(visible) shown++;
+      var action = r.url
+        ? '<a class="go" href="'+r.url+'" target="_blank" rel="noopener">'+r.cta+' <span aria-hidden="true">←</span></a>'
+        : '<button class="go" type="button" data-res="'+i+'">'+r.cta+' <span aria-hidden="true">←</span></button>';
+      return '<article class="res'+(visible ? "" : " hide")+'">'
+        + '<div class="top"><span class="kind kind-'+r.kind+'">'+r.kindLabel+'</span><span class="meta">'+r.meta+'</span></div>'
+        + '<h3>'+r.title+'</h3><p>'+r.desc+'</p>' + action + '</article>';
+    }).join("");
+    resEmpty.classList.toggle("show", shown === 0);
+    resCount.textContent = shown ? ("يُعرض الآن " + shown + " من " + resources.length + " موارد") : "";
+    $$("[data-res]", resGrid).forEach(function(b){
+      b.addEventListener("click", function(){ showToast("مورد تجريبي في النموذج الأولي — يُفتح فعليًا في النسخة النهائية."); });
+    });
+  }
+  renderResources();
+
+  $$(".fchip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      $$(".fchip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      activeFilter = chip.getAttribute("data-filter");
+      renderResources();
+    });
+  });
+  var resReset=$("#resReset"); if(resReset) resReset.addEventListener("click", function(){
+    activeFilter = "all"; searchTerm = "";
+    $("#searchInput").value = "";
+    $$(".fchip").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-filter")==="all" ? "true" : "false"); });
+    renderResources();
+  });
+
+  /* ---------- search with suggestions ---------- */
+  var searchIndex = resources.map(function(r){ return {tag:"مورد", title:r.title, target:"resources.html", term:r.title}; })
+    .concat([
+      {tag:"فعالية", title:"ملتقى المكتبات الذكية: الذكاء الاصطناعي في خدمات المعلومات", target:"events.html", term:""},
+      {tag:"تسجيل", title:"تسجيلات ويبينارات 2026 عبر زوم", target:"recordings.html", term:""},
+      {tag:"عضوية", title:"فئات العضوية المجانية ومزاياها", target:"membership.html", term:""},
+      {tag:"خبر", title:"إطلاق خطة الجمعية للتحول الرقمي", target:"news.html", term:""},
+      {tag:"خبر", title:"اختتام ورشة الذكاء الاصطناعي في الفهرسة والتصنيف", target:"news.html", term:""},
+      {tag:"عن الجمعية", title:"تاريخ الجمعية منذ عام 1994", target:"about.html", term:""}
+    ]);
+  var input = $("#searchInput"), suggest = $("#suggest");
+
+  function hideSuggest(){ if(!suggest||!input) return; suggest.classList.remove("show"); input.setAttribute("aria-expanded","false"); }
+  function goTo(url){ if(url) window.location.href = url; }
+
+  if(input) input.addEventListener("input", function(){
+    var q = input.value.trim();
+    if(q.length < 2){ hideSuggest(); return; }
+    var hits = searchIndex.filter(function(item){ return item.title.indexOf(q) !== -1; }).slice(0,6);
+    suggest.innerHTML = hits.length
+      ? hits.map(function(h, i){ return '<button type="button" role="option" data-hit="'+i+'"><span class="tag">'+h.tag+'</span><span>'+h.title+'</span></button>'; }).join("")
+      : '<div class="none">لا توجد نتائج مطابقة في النموذج الأولي.</div>';
+    suggest.classList.add("show");
+    input.setAttribute("aria-expanded","true");
+    $$("[data-hit]", suggest).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var h = hits[+btn.getAttribute("data-hit")];
+        hideSuggest();
+        goTo(h.term ? h.target + "?q=" + encodeURIComponent(h.term) : h.target);
+      });
+    });
+  });
+  document.addEventListener("click", function(e){ if(!e.target.closest(".searchbox")) hideSuggest(); });
+
+  var siteSearch=$("#siteSearch"); if(siteSearch) siteSearch.addEventListener("submit", function(e){
+    e.preventDefault();
+    hideSuggest();
+    var q = input.value.trim();
+    goTo("resources.html" + (q ? "?q=" + encodeURIComponent(q) : ""));
+  });
+
+
+  /* ---------- recordings player ---------- */
+  var player = $("#player"), facade = $("#playerFacade");
+  var currentVideo = "CNcFsKZwpvA";
+  function loadVideo(id, autoplay){
+    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0' + (autoplay ? '&autoplay=1' : '') + '" title="تسجيل الويبينار" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+  if(facade) facade.addEventListener("click", function(){ loadVideo(currentVideo, true); });
+  $$(".rec").forEach(function(card){
+    card.addEventListener("click", function(){
+      $$(".rec").forEach(function(c){ c.classList.remove("active"); });
+      card.classList.add("active");
+      currentVideo = card.getAttribute("data-video");
+      $("#playerMonth").textContent = card.getAttribute("data-month");
+      $("#playerTitle").textContent = card.getAttribute("data-title");
+      $("#playerPresenter").textContent = "تقديم: " + card.getAttribute("data-presenter");
+      loadVideo(currentVideo, true);
+      player.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"});
+    });
+  });
+
+  /* ---------- membership ---------- */
+  var memberTypes = {
+    individual: {
+      label:"عضوية فردية",
+      who:"لأخصائيي المكتبات والمعلومات العاملين في جميع القطاعات.",
+      benefits:["حضور مجاني للمحاضرات الشهرية والورش التدريبية","شهادات حضور معتمدة لجميع الفعاليات","الوصول إلى مكتبة الموارد الرقمية الخاصة بالأعضاء","حق الترشح والتصويت في الجمعية العمومية واللجان","بطاقة عضوية رقمية ونشرة مهنية شهرية"]
+    },
+    student: {
+      label:"عضوية طالب",
+      who:"لطلبة تخصص المكتبات والمعلومات والدراسات العليا في المجال.",
+      benefits:["حضور مجاني للمحاضرات والورش التدريبية","شهادات حضور معتمدة لبناء سيرتك المهنية","الوصول إلى الموارد التعليمية وتسجيلات المحاضرات","برامج إرشاد مهني وفرص تدريب في المكتبات الشريكة","بطاقة عضوية رقمية"]
+    },
+    institution: {
+      label:"عضوية مؤسسية",
+      who:"للمكتبات والجامعات والمدارس والجهات الثقافية والمعرفية.",
+      benefits:["مقاعد لثلاثة من موظفي المؤسسة في كل فعالية","برامج تدريبية مصممة حسب احتياج فريق المكتبة","استشارات مهنية في التطوير والتحول الرقمي","إدراج شعار المؤسسة في موقع الجمعية وفعالياتها","تقارير ودراسات قطاعية حصرية"]
+    }
+  };
+  var currentType = "individual";
+  var tickSvg = '<span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>';
+
+  function renderMember(type){
+    currentType = type;
+    if(!$("#priceWho") || !$("#benefitList")) return;
+    var d = memberTypes[type];
+    $("#priceWho").textContent = d.who;
+    $("#benefitList").innerHTML = d.benefits.map(function(b){ return "<li>"+tickSvg+"<span>"+b+"</span></li>"; }).join("");
+    $$(".type-tab").forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-type") === type ? "true" : "false"); });
+  }
+  $$(".type-tab").forEach(function(t){
+    t.addEventListener("click", function(){ renderMember(t.getAttribute("data-type")); });
+  });
+  renderMember("individual");
+
+  /* ---------- modal (join / register) ---------- */
+  var modal = $("#modal"), modalMode = "join";
+  var inType = $("#inType");
+
+  function openModal(mode){
+    modalMode = mode;
+    $("#modalFormWrap").hidden = false;
+    $("#modalSuccess").hidden = true;
+    if(mode === "join"){
+      $("#modalTitle").textContent = "طلب عضوية مجانية";
+      $("#modalSub").textContent = "العضوية مجانية بالكامل وبدون أي رسوم. املأ بياناتك وسيتواصل معك فريق الجمعية لاستكمال إجراءات العضوية.";
+      $("#inTypeLabel").textContent = "فئة العضوية";
+      inType.innerHTML = Object.keys(memberTypes).map(function(k){
+        return '<option value="'+k+'"'+(k===currentType?' selected':'')+'>'+memberTypes[k].label+" — مجانية";
+      }).join("");
+      $("#modalSubmit").textContent = "إرسال طلب العضوية المجانية";
+    } else {
+      $("#modalTitle").textContent = "التسجيل في ملتقى المكتبات الذكية";
+      $("#modalSub").textContent = "الأربعاء 20 يناير 2027، مركز عيسى الثقافي بالمنامة مع بث مباشر. التسجيل مجاني.";
+      $("#inTypeLabel").textContent = "طريقة الحضور";
+      inType.innerHTML = '<option value="onsite">حضوري — مركز عيسى الثقافي</option><option value="online">عن بُعد — بث مباشر</option>';
+      $("#modalSubmit").textContent = "تأكيد التسجيل";
+    }
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ $("#inName").focus(); }, 60);
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+  }
+  $$("[data-join]").forEach(function(b){ b.addEventListener("click", function(){ closeDrawer(); openModal("join"); }); });
+  $$("[data-register]").forEach(function(b){ b.addEventListener("click", function(){ openModal("event"); }); });
+  $("#modalClose").addEventListener("click", closeModal);
+  $("#successClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeModal(); closeDrawer(); hideSuggest(); }
+  });
+
+  $("#modalForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("#inName").value.trim();
+    var email = $("#inEmail").value.trim();
+    var nameOk = name.length >= 3;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    $("#fName").classList.toggle("invalid", !nameOk);
+    $("#fEmail").classList.toggle("invalid", !emailOk);
+    if(!nameOk){ $("#inName").focus(); return; }
+    if(!emailOk){ $("#inEmail").focus(); return; }
+    var code = (modalMode === "join" ? "BLIA-M-" : "BLIA-E-") + Math.floor(1000 + Math.random()*9000);
+    $("#successTitle").textContent = modalMode === "join" ? "أهلًا بك في الجمعية، " + name.split(" ")[0] : "تم تسجيل مقعدك، " + name.split(" ")[0];
+    $("#successText").textContent = modalMode === "join"
+      ? "استلمنا طلب " + memberTypes[inType.value].label + " المجانية، وسيصلك تأكيد على بريدك الإلكتروني في النسخة النهائية. رقم طلبك:"
+      : "نراك في ملتقى المكتبات الذكية يوم 20 يناير 2027. رقم تسجيلك:";
+    $("#successCode").textContent = code;
+    $("#modalFormWrap").hidden = true;
+    $("#modalSuccess").hidden = false;
+    $("#successClose").focus();
+  });
+  ["inName","inEmail"].forEach(function(id){
+    $("#"+id).addEventListener("input", function(){
+      this.closest(".field").classList.remove("invalid");
+    });
+  });
+
+  /* ---------- newsletter ---------- */
+  var newsletter=$("#newsletter"); if(newsletter) newsletter.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("#nlEmail").value.trim();
+    var msg = $("#nlMsg");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      msg.textContent = "فضلًا أدخل بريدًا إلكترونيًا صحيحًا للاشتراك.";
+      $("#nlEmail").focus();
+      return;
+    }
+    msg.textContent = "شكرًا لاهتمامك! في النسخة النهائية سيصلك تأكيد الاشتراك على بريدك — هذا نموذج أولي ولا تُحفظ البيانات.";
+    $("#nlEmail").value = "";
+  });
+
+  /* ---------- countdown ---------- */
+  var target = new Date("2027-01-20T09:00:00+03:00").getTime();
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tickCd(){
+    if(!$("#cdD")) return;
+    var diff = Math.max(0, target - Date.now());
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    $("#cdD").textContent = d;
+    $("#cdH").textContent = pad(h);
+    $("#cdM").textContent = pad(m);
+    $("#cdS").textContent = pad(s);
+  }
+  if($("#cdD")){ tickCd(); setInterval(tickCd, 1000); }
+
+  /* ---------- reveal + counters ---------- */
+  function animateCount(el){
+    var end = +el.getAttribute("data-count");
+    if(reduced){ el.textContent = end; return; }
+    var start = null, dur = 1500;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");
+          $$("[data-count]", en.target).forEach(animateCount);
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:.14});
+    $$(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    $$(".reveal").forEach(function(el){ el.classList.add("in"); });
+    $$("[data-count]").forEach(animateCount);
+  }
+
+  /* ---------- active nav by page ---------- */
+  var page = (window.location.pathname.split("/").pop() || "index.html");
+  if(page === "") page = "index.html";
+  $$("nav.main a, #drawer a.navlink").forEach(function(a){
+    var href = a.getAttribute("href");
+    var on = href === page;
+    a.classList.toggle("active", on);
+    if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+})();
