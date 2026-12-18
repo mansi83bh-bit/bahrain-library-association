@@ -5,11 +5,7 @@
   var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- ticker ---------- */
-  var topics = ["الذكاء الاصطناعي في المكتبات","الفهرسة والتصنيف","إدارة مصادر التعلم","المكتبات المدرسية","الأرشفة الرقمية","الوعي المعلوماتي","حفظ التراث الوثائقي","خدمات المستفيدين","المستودعات الرقمية","أخلاقيات المهنة"];
-  var track = $("#tickerTrack");
-  var half = topics.map(function(t){ return "<span>"+t+" <i></i></span>"; }).join("");
-  if(track) track.innerHTML = half + half;
+  /* topics strip is static HTML in index.html (no JS duplication) */
 
   /* ---------- drawer ---------- */
   var drawer = $("#drawer"), burger = $("#burger");
