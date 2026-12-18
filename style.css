@@ -647,3 +647,12 @@ footer ul a:hover{color:var(--peach)}
 .mix-badge-greet{background:#FDEBDD;color:#9A4A08}
 .mix-card h3{font-size:1.08rem}
 @media(max-width:640px){.mix-feed{padding:52px 0}.mix-actions .btn{flex:1 1 100%}}
+
+/* official social/contact tools */
+.social-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--green) 14%,var(--surface));color:var(--green-dark);margin-inline-end:10px;vertical-align:middle}
+.contact-card h3{display:flex;align-items:center}
+.contact-card a:hover{color:var(--orange-dark);text-decoration:underline}
+.foot-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.foot-social a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 11px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#EDF7EF;font-size:.88rem;line-height:1.4}
+.foot-social a:hover{background:rgba(255,255,255,.1);color:var(--peach)}
+.foot-social svg{margin-top:0;color:var(--peach)}
