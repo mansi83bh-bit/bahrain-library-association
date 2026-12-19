@@ -84,7 +84,7 @@
   var searchIndex = resources.map(function(r){ return {tag:"مورد", title:r.title, target:"resources.html", term:r.title}; })
     .concat([
       {tag:"فعالية", title:"ملتقى المكتبات الذكية: الذكاء الاصطناعي في خدمات المعلومات", target:"events.html", term:""},
-      {tag:"تسجيل", title:"تسجيلات ويبينارات 2026 عبر زوم", target:"recordings.html", term:""},
+      {tag:"تسجيل", title:"تسجيلات الجمعية والمحاضرات والويبينارات", target:"recordings.html", term:""},
       {tag:"عضوية", title:"فئات العضوية المجانية ومزاياها", target:"membership.html", term:""},
       {tag:"خبر", title:"إطلاق خطة الجمعية للتحول الرقمي", target:"news.html", term:""},
       {tag:"خبر", title:"اختتام ورشة الذكاء الاصطناعي في الفهرسة والتصنيف", target:"news.html", term:""},
@@ -136,7 +136,8 @@
       currentVideo = card.getAttribute("data-video");
       $("#playerMonth").textContent = card.getAttribute("data-month");
       $("#playerTitle").textContent = card.getAttribute("data-title");
-      $("#playerPresenter").textContent = "تقديم: " + card.getAttribute("data-presenter");
+      var presenter = card.getAttribute("data-presenter");
+      $("#playerPresenter").textContent = presenter ? (presenter.indexOf("مقابلة") === 0 ? presenter : "تقديم: " + presenter) : "من قناة الجمعية على يوتيوب";
       loadVideo(currentVideo, true);
       player.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"});
     });
