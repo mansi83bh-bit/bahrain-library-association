@@ -5,8 +5,6 @@
   var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* topics strip is static HTML in index.html (no JS duplication) */
-
   /* ---------- drawer ---------- */
   var drawer = $("#drawer"), burger = $("#burger");
   function openDrawer(){ drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false"); burger.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; $("#drawerClose").focus(); }

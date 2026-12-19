@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}
 ::selection{background:var(--amber);color:var(--pine-2)}
 h1,h2,h3,.brand-name strong,.btn,.type-tab,.fchip,nav.main a,.drawer-panel a.navlink,
 .sec-kicker,.eyebrow,.stat b,.cd b,.date-block b,.hero-badge b,.free-word,.modal-box h3,
-.svc .go,.res .go,.story .go,.sec-link,.chip,.seats,.ticker span{font-family:var(--font-head)}
+.svc .go,.res .go,.story .go,.sec-link,.chip,.seats{font-family:var(--font-head)}
 h3{line-height:1.6}
 p{margin-block:0}
 input,select,button{font-family:inherit}
@@ -184,12 +184,6 @@ h1 .yr{color:var(--orange)}
 .hero-badge span{font-size:.8rem;color:#CFE8D8}
 .pattern{position:absolute;pointer-events:none;opacity:.5}
 
-/* ---------- topics strip (static wrapped chips, no marquee) ---------- */
-.ticker{background:var(--pine);color:#E3F2E7;overflow:hidden;padding:14px 16px}
-.ticker-track{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;width:100%;max-width:1220px;margin-inline:auto}
-.ticker span{display:inline-flex;flex:0 1 auto;align-items:center;gap:9px;font-weight:500;font-size:.92rem;line-height:1.5;white-space:nowrap;border:1px solid rgba(227,242,231,.35);border-radius:999px;padding:3px 14px}
-.ticker i{width:7px;height:7px;background:var(--amber);transform:rotate(45deg);flex-shrink:0}
-@media (max-width:640px){.ticker{padding:12px 10px}.ticker span{font-size:.85rem;padding:2px 11px;gap:7px}}
 
 /* ---------- sections ---------- */
 section{padding:78px 0}
