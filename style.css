@@ -652,3 +652,22 @@ footer ul a:hover{color:var(--peach)}
 .foot-social a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 11px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#EDF7EF;font-size:.88rem;line-height:1.4}
 .foot-social a:hover{background:rgba(255,255,255,.1);color:var(--peach)}
 .foot-social svg{margin-top:0;color:var(--peach)}
+
+/* ===== coverage photo lightbox: image fills the screen, no white void ===== */
+.ev-gallery a{cursor:zoom-in}
+.ev-lightbox{position:fixed;inset:0;z-index:300;background:rgba(3,18,12,.97);display:none;align-items:center;justify-content:center}
+.ev-lightbox.open{display:flex}
+.ev-lightbox img{max-width:100vw;max-height:100dvh;width:auto;height:auto;object-fit:contain;display:block}
+.ev-lightbox button{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ev-lightbox .lb-close{top:14px;inset-inline-end:14px}
+.ev-lightbox .lb-prev{top:50%;transform:translateY(-50%);inset-inline-start:10px}
+.ev-lightbox .lb-next{top:50%;transform:translateY(-50%);inset-inline-end:10px}
+.ev-lightbox .lb-count{direction:ltr;position:absolute;bottom:14px;inset-inline:0;text-align:center;color:rgba(255,255,255,.85);font-weight:700;font-size:.92rem;pointer-events:none}
+@media(max-width:640px){.ev-lightbox button{width:44px;height:44px}}
+
+/* coverage photos fill the full container width: no white side/bottom margins */
+.ev-details .ev-gallery{grid-template-columns:1fr;gap:0;margin:12px -24px}
+.ph.ev-gallery{grid-template-columns:1fr;gap:0;margin:0}
+.ev-gallery a{display:block;line-height:0}
+.ev-gallery img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
+.ev-lightbox img{width:100vw;height:auto;max-width:100vw;max-height:100dvh;object-fit:contain}
