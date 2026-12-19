@@ -577,7 +577,8 @@ footer ul a:hover{color:var(--peach)}
   .brand{gap:10px;min-width:0}
   .brand-name strong{font-size:.84rem;white-space:nowrap}
   .brand-name span{display:none}
-  .eyebrow{font-size:.84rem;line-height:1.7;border-radius:20px;padding:8px 14px}
+  .eyebrow{font-size:clamp(.56rem,2.62vw,.8rem);line-height:1.7;border-radius:999px;padding:7px 7px;gap:5px;white-space:nowrap;max-width:100%}
+  .eyebrow .dot{width:6px;height:6px}
   .hero-lead{font-size:1.08rem}
   .brand-mark{width:58px}
   .svc-grid,.res-grid,.news-grid{grid-template-columns:1fr}
