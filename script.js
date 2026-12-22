@@ -92,6 +92,95 @@
       .replace(/\s+/g," ").trim();
   }
   SEARCH_INDEX.forEach(function(it){ it._t = normAr(it.t); it._x = normAr(it.t+" "+it.m+" "+it.x+" "+it.s); });
+  /* ---------- auto feed: homepage latest + search, from the cards themselves ----------
+     Single source of truth = the article.story cards in news.html and events.html.
+     Adding a card there (with data-date="YYYY-MM-DD") automatically updates:
+       1) the homepage "آخر الأخبار والفعاليات" list (latest 5, mixed, newest first)
+       2) the news/events entries of the global search index
+     No separate manual edit of index.html or of the embedded index is needed.
+     The embedded SEARCH_INDEX above is only a fallback until the fetch lands. */
+  var AR_MONTHS = {"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12};
+  function cardIsoDate(el, dateText){
+    var iso = el.getAttribute("data-date");
+    if(iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    var y = (dateText.match(/20\d\d/) || ["1970"])[0];
+    var hits = [], re = /(\d{1,2})?\s*[–-]?\s*(\d{1,2})?\s*(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)/g, m;
+    while((m = re.exec(dateText)) !== null){
+      hits.push([AR_MONTHS[m[3]], parseInt(m[2] || m[1] || "15", 10)]);
+    }
+    if(!hits.length) return y + "-01-01";
+    var last = hits[hits.length - 1]; /* ranges sort by their end date */
+    return y + "-" + ("0" + last[0]).slice(-2) + "-" + ("0" + last[1]).slice(-2);
+  }
+  function parseCards(htmlText, section, page){
+    var doc = new DOMParser().parseFromString(htmlText, "text/html");
+    return $$("article.story[id]", doc).map(function(el, i){
+      var titleEl = el.querySelector("h3"), dateEl = el.querySelector(".date"),
+          typeEl = el.querySelector(".ev-type"), imgEl = el.querySelector(".ph img"),
+          bodyEl = el.querySelector(".body");
+      var dateText = dateEl ? dateEl.textContent.trim() : "";
+      var type = typeEl ? typeEl.textContent.trim() : "";
+      return {
+        section: section, page: page, id: el.id, order: i,
+        title: titleEl ? titleEl.textContent.trim() : "",
+        dateText: dateText, type: type,
+        upcoming: el.classList.contains("upcoming") || type === "فعالية قادمة",
+        img: imgEl ? imgEl.getAttribute("src") : "",
+        text: bodyEl ? bodyEl.textContent.replace(/\s+/g, " ").trim() : "",
+        iso: cardIsoDate(el, dateText)
+      };
+    }).filter(function(c){ return c.title; });
+  }
+  function renderLatest(cards){
+    var list = $(".mix-list");
+    if(!list) return;
+    var top = cards.slice().sort(function(a, b){
+      if(a.iso !== b.iso) return a.iso < b.iso ? 1 : -1;
+      return a.order - b.order;
+    }).slice(0, 5);
+    list.innerHTML = top.map(function(c){
+      var badge = c.upcoming ? "mix-badge-upcoming"
+        : c.type === "تهنئة" ? "mix-badge-greet"
+        : c.section === "أخبار الجمعية" ? "mix-badge-news" : "mix-badge-event";
+      var thumb = c.img
+        ? '<img class="mix-thumb" src="' + escHtml(c.img) + '" alt="" loading="lazy" width="76" height="76" />'
+        : '<span class="mix-thumb mix-thumb-empty" aria-hidden="true"></span>';
+      return '<li class="mix-row reveal in"><a class="mix-link" href="' + c.page + "#" + c.id + '" aria-label="' + escHtml(c.title) + '">'
+        + thumb
+        + '<span class="mix-text"><span class="mix-meta"><span class="date">' + escHtml(c.dateText) + '</span>'
+        + (c.type ? '<span class="ev-type ' + badge + '">' + escHtml(c.type) + '</span>' : '')
+        + '</span><span class="mix-title">' + escHtml(c.title) + '</span></span>'
+        + '<span class="mix-arrow" aria-hidden="true">←</span></a></li>';
+    }).join("");
+  }
+  function refreshSearchFromCards(cards){
+    var fresh = cards.map(function(c){
+      var it = { s: c.section, t: c.title,
+                 m: c.dateText + (c.type ? " · " + c.type : ""),
+                 x: c.text, u: c.page + "#" + c.id };
+      it._t = normAr(it.t); it._x = normAr(it.t + " " + it.m + " " + it.x + " " + it.s);
+      return it;
+    });
+    SEARCH_INDEX = fresh.concat(SEARCH_INDEX.filter(function(it){
+      return it.s !== "أخبار الجمعية" && it.s !== "الفعاليات والورش";
+    }));
+    /* if the visitor already typed a query, re-run it against the fresh index */
+    $$("#searchInput, #globalSearchInput").forEach(function(inp){
+      if(inp.value.trim().length >= 2) inp.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  if(window.fetch && window.DOMParser){
+    Promise.all([
+      fetch("events.html", { cache: "no-cache" }).then(function(r){ return r.ok ? r.text() : ""; }).catch(function(){ return ""; }),
+      fetch("news.html", { cache: "no-cache" }).then(function(r){ return r.ok ? r.text() : ""; }).catch(function(){ return ""; })
+    ]).then(function(pages){
+      var cards = parseCards(pages[0], "الفعاليات والورش", "events.html")
+        .concat(parseCards(pages[1], "أخبار الجمعية", "news.html"));
+      if(!cards.length) return; /* keep the embedded fallback */
+      renderLatest(cards);
+      refreshSearchFromCards(cards);
+    }).catch(function(){ /* keep the embedded fallback */ });
+  }
   function runSearch(q){
     var tokens = normAr(q).split(" ").filter(function(w){ return w.length>1; });
     if(!tokens.length) return [];

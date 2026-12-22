@@ -640,6 +640,8 @@ footer ul a:hover{color:var(--peach)}
 .mix-badge-event{background:#E7F5EC;color:#04603A}
 .mix-badge-news{background:#E7F5EC;color:#04603A}
 .mix-badge-greet{background:#FDEBDD;color:#9A4A08}
+.mix-badge-upcoming{background:#FDEBDD;color:#9A4A08;outline:1.5px solid var(--orange);outline-offset:-1.5px}
+.mix-thumb-empty{background:#E7F5EC;border-radius:12px}
 .mix-title{font-family:var(--font-head);font-weight:700;font-size:1rem;line-height:1.65}
 .mix-arrow{flex:0 0 auto;color:var(--green-dark);font-weight:800;font-size:1.15rem}
 @media(max-width:640px){.mix-feed{padding:40px 0}.mix-actions .btn{flex:1 1 100%}.mix-thumb{width:60px;height:60px;flex-basis:60px}.mix-title{font-size:.95rem}.mix-row .mix-link{gap:11px;padding:9px 11px}}
