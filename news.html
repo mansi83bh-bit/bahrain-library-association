@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" type="image/svg+xml" href="assets/img-616543b11b.svg" />
-<title>الأخبار — جمعية المكتبات والمعلومات البحرينية</title>
+<title>أخبار الجمعية — جمعية المكتبات والمعلومات البحرينية</title>
 <meta name="description" content="موقع جمعية المكتبات والمعلومات البحرينية: عضوية مجانية، فعاليات وورش، تسجيلات ويبينارات عبر زوم، شهادات، وموارد مهنية." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20" />
+<link rel="stylesheet" href="style.css?v=21" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -27,13 +27,13 @@
     </a>
     <nav class="main" aria-label="التنقل الرئيسي">
       <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="about.html">عن الجمعية</a></li>
-        <li><a href="membership.html">العضوية</a></li>
+        <li><a href="index.html">الصفحة الرئيسية</a></li>
+        <li><a href="news.html" class="active" aria-current="page">أخبار الجمعية</a></li>
         <li><a href="events.html">الفعاليات والورش</a></li>
-        <li><a href="recordings.html">تسجيلات الفعاليات</a></li>
+        <li><a href="recordings.html">مكتبة التسجيلات</a></li>
         <li><a href="resources.html">الموارد</a></li>
-        <li><a href="news.html" class="active" aria-current="page">الأخبار</a></li>
+        <li><a href="membership.html">العضوية</a></li>
+        <li><a href="about.html">عن الجمعية</a></li>
         <li><a href="contact.html">تواصل معنا</a></li>
       </ul>
     </nav>
@@ -49,13 +49,13 @@
     <button class="drawer-close" type="button" id="drawerClose" aria-label="إغلاق القائمة">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <a class="navlink" href="index.html">الرئيسية <span aria-hidden="true">←</span></a>
-    <a class="navlink" href="about.html">عن الجمعية <span aria-hidden="true">←</span></a>
-    <a class="navlink" href="membership.html">العضوية <span aria-hidden="true">←</span></a>
+    <a class="navlink" href="index.html">الصفحة الرئيسية <span aria-hidden="true">←</span></a>
+    <a class="navlink" href="news.html">أخبار الجمعية <span aria-hidden="true">←</span></a>
     <a class="navlink" href="events.html">الفعاليات والورش <span aria-hidden="true">←</span></a>
-    <a class="navlink" href="recordings.html">تسجيلات الفعاليات <span aria-hidden="true">←</span></a>
+    <a class="navlink" href="recordings.html">مكتبة التسجيلات <span aria-hidden="true">←</span></a>
     <a class="navlink" href="resources.html">الموارد <span aria-hidden="true">←</span></a>
-    <a class="navlink" href="news.html">الأخبار <span aria-hidden="true">←</span></a>
+    <a class="navlink" href="membership.html">العضوية <span aria-hidden="true">←</span></a>
+    <a class="navlink" href="about.html">عن الجمعية <span aria-hidden="true">←</span></a>
     <a class="navlink" href="contact.html">تواصل معنا <span aria-hidden="true">←</span></a>
     <button class="btn btn-orange" type="button" data-join style="margin-top:16px">انضم إلى الجمعية مجانًا</button>
   </div>
@@ -66,7 +66,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="sec-kicker">الأخبار</p>
+          <p class="sec-kicker">أخبار الجمعية</p>
           <h2 id="newsTitle">أخبار الجمعية وتهانيها</h2>
           <p class="sec-sub">أخبار وإنجازات وتهاني جمعية المكتبات والمعلومات البحرينية بالمناسبات، من حسابها الرسمي في إنستغرام <a href="https://instagram.com/bliabahrain" target="_blank" rel="noopener" dir="ltr">@bliabahrain</a>، مرتبة من الأحدث.</p>
         </div>
@@ -144,7 +144,7 @@
             <h3>تكريم رئيس الجمعية ضمن قادة المعرفة والمعلومات في البحرين 2026</h3>
             <p>كرّمت مجلة Global Success Review رئيس مجلس إدارة الجمعية أ. حسين أحمد السماك ضمن قادة المعرفة والمعلومات في البحرين لعام 2026.</p>
           </div>
-        </article><article class="story reveal">
+        </article><article class="story reveal" id="news-10">
           <div class="body">
             <span class="date">يونيو 2026</span>
             <span class="ev-type">خبر</span>
@@ -271,7 +271,7 @@
             <h3>انتخاب رئيس الجمعية عضوًا بالمكتب التنفيذي للاتحاد العربي للمكتبات والمعلومات</h3>
             <p>انتُخب أ. حسين أحمد السماك عضوًا بالمكتب التنفيذي للاتحاد العربي للمكتبات والمعلومات «اعلم» خلال مؤتمر الدوحة، في سابقة بحرينية.</p>
           </div>
-        </article><article class="story reveal">
+        </article><article class="story reveal" id="news-26">
           <div class="ph ev-gallery"><a href="assets/news/news-26-1.svg" target="_blank" rel="noopener"><img src="assets/news/news-26-1.svg" alt="تهاني تعيينات مهنية لأعضاء الجمعية" loading="lazy" /></a><a href="assets/news/news-26-2.svg" target="_blank" rel="noopener"><img src="assets/news/news-26-2.svg" alt="تهاني تعيينات مهنية لأعضاء الجمعية" loading="lazy" /></a><a href="assets/news/news-26-3.svg" target="_blank" rel="noopener"><img src="assets/news/news-26-3.svg" alt="تهاني تعيينات مهنية لأعضاء الجمعية" loading="lazy" /></a></div>
           <div class="body">
             <span class="date">2025</span>
@@ -293,12 +293,14 @@
       <nav aria-label="روابط الموقع">
         <h3>الموقع</h3>
         <ul>
-          <li><a href="about.html">عن الجمعية</a></li>
-          <li><a href="membership.html">العضوية</a></li>
+          <li><a href="index.html">الصفحة الرئيسية</a></li>
+          <li><a href="news.html">أخبار الجمعية</a></li>
           <li><a href="events.html">الفعاليات والورش</a></li>
-          <li><a href="recordings.html">تسجيلات الفعاليات</a></li>
+          <li><a href="recordings.html">مكتبة التسجيلات</a></li>
           <li><a href="resources.html">الموارد</a></li>
-          <li><a href="news.html">الأخبار</a></li>
+          <li><a href="membership.html">العضوية</a></li>
+          <li><a href="about.html">عن الجمعية</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
         </ul>
       </nav>
       <nav aria-label="خدمات الأعضاء">
@@ -378,6 +380,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=20"></script>
+<script src="script.js?v=21"></script>
 </body>
 </html>
