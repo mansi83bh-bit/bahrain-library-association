@@ -5,15 +5,6 @@
   var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- drawer ---------- */
-  var drawer = $("#drawer"), burger = $("#burger");
-  function openDrawer(){ drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false"); burger.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; $("#drawerClose").focus(); }
-  function closeDrawer(){ drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); burger.setAttribute("aria-expanded","false"); document.body.style.overflow=""; }
-  burger.addEventListener("click", openDrawer);
-  $("#drawerClose").addEventListener("click", closeDrawer);
-  drawer.addEventListener("click", function(e){ if(e.target === drawer) closeDrawer(); });
-  $$("#drawer a").forEach(function(a){ a.addEventListener("click", closeDrawer); });
-
   /* ---------- toast ---------- */
   var toast = $("#toast"), toastTimer = null;
   function showToast(msg){
@@ -309,8 +300,7 @@
     searchBtn.setAttribute("aria-label","ابحث في كل الموقع");
     searchBtn.setAttribute("aria-expanded","false");
     searchBtn.innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="search-btn-label">بحث</span>';
-    var burgerEl = $("#burger");
-    headerIn.insertBefore(searchBtn, burgerEl);
+    headerIn.insertBefore(searchBtn, $(".btn-join", headerIn));
 
     var overlay = document.createElement("div");
     overlay.className = "search-overlay"; overlay.id = "searchOverlay"; overlay.hidden = true;
@@ -556,12 +546,17 @@
   /* ---------- active nav by page ---------- */
   var page = (window.location.pathname.split("/").pop() || "index.html");
   if(page === "") page = "index.html";
-  $$("nav.main a, #drawer a.navlink").forEach(function(a){
+  $$("nav.main a").forEach(function(a){
     var href = a.getAttribute("href");
     var on = href === page;
     a.classList.toggle("active", on);
     if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
+  /* keep the current section visible in the scrollable top bar on narrow screens */
+  var navUl = $("nav.main ul"), navActive = $("nav.main a.active");
+  if(navUl && navActive && navUl.scrollWidth > navUl.clientWidth){
+    navUl.scrollLeft = navActive.offsetLeft - (navUl.clientWidth - navActive.offsetWidth) / 2;
+  }
 
   /* ---------- coverage photo lightbox (fills screen, no white void) ---------- */
   var galleryLinks = $$(".ev-gallery a, .story .ph > a");
