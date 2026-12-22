@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=31" />
+<link rel="stylesheet" href="style.css?v=33" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -155,6 +155,56 @@
           </a>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- وسائل التواصل: فيسبوك وتويتر تضمين رسمي حي يعرض الأحدث مباشرة،
+       وإنستغرام آخر 3 منشورات من assets/social/instagram.json يحدّثها التحديث المجدول -->
+  <section class="social-feed" aria-labelledby="socialTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">تابعنا</p>
+          <h2 id="socialTitle">الجمعية على وسائل التواصل</h2>
+        </div>
+      </div>
+      <div class="social-grid">
+        <div class="social-col">
+          <div class="social-col-head">
+            <span class="social-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></span>
+            <div><h3>إنستغرام</h3><span class="handle" dir="ltr">@bliabahrain</span></div>
+            <a href="https://instagram.com/bliabahrain" target="_blank" rel="noopener">الحساب ←</a>
+          </div>
+          <ul class="ig-posts" id="igPosts">
+            <li><a class="ig-post" href="https://www.instagram.com/p/DhFI3gGNHqS/" target="_blank" rel="noopener"><img src="assets/social/instagram-1.svg" alt="" loading="lazy" width="84" height="104" /><span class="ig-text"><span class="date">17 ديسمبر 2026</span><span class="ig-title">اليوم العالمي للغة العربية</span><span class="ig-sum">المكتبات شريك في تحقيق التكافؤ اللغوي والمعرفي وصون التراث العربي وإثراء محتواه الرقمي.</span></span></a></li>
+            <li><a class="ig-post" href="https://www.instagram.com/p/Dg-9chvgMzg/" target="_blank" rel="noopener"><img src="assets/social/instagram-2.svg" alt="" loading="lazy" width="84" height="104" /><span class="ig-text"><span class="date">15 ديسمبر 2026</span><span class="ig-title">تهنئة بالأعياد الوطنية</span><span class="ig-sum">تهاني الجمعية وتبريكاتها بمناسبة الأعياد الوطنية لمملكة البحرين.</span></span></a></li>
+            <li><a class="ig-post" href="https://www.instagram.com/reel/DgeazaFgw9P/" target="_blank" rel="noopener"><img src="assets/social/instagram-3.svg" alt="" loading="lazy" width="84" height="104" /><span class="ig-text"><span class="date">2 ديسمبر 2026</span><span class="ig-title">تغطية مؤتمر اعلم 37 في الرباط</span><span class="ig-sum">مشاركة أعضاء الجمعية بالأوراق والعروض العلمية في المؤتمر السنوي السابع والثلاثين للاتحاد العربي للمكتبات والمعلومات.</span></span></a></li>
+          </ul>
+        </div>
+        <div class="social-col">
+          <div class="social-col-head">
+            <span class="social-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.37-2.88H13.5V9.78c0-.83.23-1.4 1.43-1.4h1.53V5.8c-.27-.04-1.18-.12-2.24-.12-2.22 0-3.74 1.36-3.74 3.84v2.1H8v2.88h2.48v7.4a10 10 0 0 0 3.02 0Z"/></svg></span>
+            <div><h3>فيسبوك</h3><span class="handle" dir="ltr">@bliabahrain1</span></div>
+            <a href="https://www.facebook.com/bliabahrain1" target="_blank" rel="noopener">الصفحة ←</a>
+          </div>
+          <div class="social-embed">
+            <iframe title="آخر منشورات الجمعية في فيسبوك" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fbliabahrain1&amp;tabs=timeline&amp;width=340&amp;height=640&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false" height="640" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+          </div>
+          <p class="social-fallback">أحدث المنشورات تظهر هنا مباشرة من صفحة الجمعية، أو <a href="https://www.facebook.com/bliabahrain1" target="_blank" rel="noopener">افتح الصفحة في فيسبوك</a>.</p>
+        </div>
+        <div class="social-col">
+          <div class="social-col-head">
+            <span class="social-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.28 4.28 0 0 0 1.88-2.37 8.56 8.56 0 0 1-2.71 1.04 4.27 4.27 0 0 0-7.27 3.9A12.12 12.12 0 0 1 3.1 4.9a4.27 4.27 0 0 0 1.32 5.7 4.24 4.24 0 0 1-1.93-.53v.05a4.27 4.27 0 0 0 3.42 4.19 4.3 4.3 0 0 1-1.93.07 4.27 4.27 0 0 0 3.99 2.97A8.58 8.58 0 0 1 2 18.58a12.07 12.07 0 0 0 6.54 1.92c7.85 0 12.14-6.5 12.14-12.14 0-.19 0-.37-.01-.55A8.67 8.67 0 0 0 22.46 6Z"/></svg></span>
+            <div><h3>تويتر</h3><span class="handle" dir="ltr">@bliabahrain</span></div>
+            <a href="https://twitter.com/bliabahrain" target="_blank" rel="noopener">الحساب ←</a>
+          </div>
+          <div class="social-embed">
+            <a class="twitter-timeline" data-lang="ar" data-tweet-limit="3" data-chrome="noheader nofooter noborders transparent" href="https://twitter.com/bliabahrain?ref_src=twsrc%5Etfw">آخر تغريدات جمعية المكتبات والمعلومات البحرينية</a>
+            <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+          </div>
+          <p class="social-fallback">أحدث التغريدات تظهر هنا مباشرة من حساب الجمعية، أو <a href="https://twitter.com/bliabahrain" target="_blank" rel="noopener">افتح الحساب في تويتر</a>.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -308,6 +358,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=31"></script>
+<script src="script.js?v=33"></script>
 </body>
 </html>

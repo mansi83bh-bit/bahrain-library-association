@@ -622,3 +622,24 @@
   }
 
 })();
+
+/* homepage instagram latest 3: rendered from assets/social/instagram.json,
+   refreshed by the scheduled social update; static cards in index.html are the fallback */
+(function(){
+  var list=document.getElementById('igPosts');
+  if(!list)return;
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  fetch('assets/social/instagram.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(data){
+      if(!data||!Array.isArray(data.posts)||!data.posts.length)return;
+      list.innerHTML=data.posts.slice(0,3).map(function(p){
+        return '<li><a class="ig-post" href="'+esc(p.url)+'" target="_blank" rel="noopener">'
+          +'<img src="'+esc(p.image)+'" alt="" loading="lazy" width="84" height="104" />'
+          +'<span class="ig-text"><span class="date">'+esc(p.date_label)+'</span>'
+          +'<span class="ig-title">'+esc(p.title)+'</span>'
+          +'<span class="ig-sum">'+esc(p.summary)+'</span></span></a></li>';
+      }).join('');
+    })
+    .catch(function(){/* keep the static fallback cards */});
+})();
