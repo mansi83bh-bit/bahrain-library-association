@@ -449,17 +449,11 @@ h2{font-size:clamp(1.55rem,3.2vw,2.2rem);line-height:1.55;font-weight:700;margin
 .newsletter button:hover{background:var(--peach)}
 .nl-msg{margin-top:14px;font-size:.93rem;color:var(--peach);min-height:1.6em}
 
-/* footer: three columns — brand, site sections, official channels */
+/* footer: two columns — site sections, official channels */
 footer{background:var(--pine-2);color:#CFE8D8;padding:56px 0 0}
-.foot-grid{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:48px;padding-bottom:44px;align-items:start}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;padding-bottom:44px;align-items:start;max-width:920px;margin-inline:auto}
 footer h3{color:#fff;font-size:1.05rem;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid var(--orange);display:inline-block}
 footer ul{list-style:none;margin:0;padding:0}
-.foot-logo{display:block;background:#fff;border-radius:16px;padding:14px 18px;max-width:300px}
-.foot-logo img{width:100%;height:auto}
-.foot-brand p{margin-top:18px;font-size:.98rem;line-height:1.9;max-width:34em}
-.foot-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.foot-tools a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#EDF7EF;font-size:.9rem;font-weight:600}
-.foot-tools a:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
 .foot-links a{display:flex;align-items:center;gap:8px;padding:8px 0;min-height:40px}
 .foot-links a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);flex-shrink:0}
@@ -542,7 +536,6 @@ footer ul{list-style:none;margin:0;padding:0}
   .news-grid{grid-template-columns:1fr 1fr}
   .story:first-child{grid-column:1/-1}
   .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
-  .foot-brand{grid-column:1/-1}
 }
 @media (max-width:860px){
   section{padding:56px 0}
@@ -575,7 +568,6 @@ footer ul{list-style:none;margin:0;padding:0}
   .cd{min-width:70px;flex:1}
   .price-card{padding:28px 22px}
   .foot-grid{grid-template-columns:1fr;gap:34px}
-  .foot-logo{max-width:260px}
   .newsletter .row{flex-direction:column;border-radius:22px;padding:10px}
   .newsletter input{text-align:center}
   .modal-box{padding:28px 22px}
