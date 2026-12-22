@@ -30,7 +30,7 @@
   var resources = [
     {kind:"study", kindLabel:"أعمال مؤتمر", id:"afli37", img:"assets/resources/afli37-cover.svg", title:"الحضور العلمي البحريني في مؤتمر اعلم 37", desc:"مجموعة الأوراق العلمية لأعضاء جمعية المكتبات والمعلومات البحرينية، المقدمة في المؤتمر السنوي السابع والثلاثين للاتحاد العربي للمكتبات والمعلومات «اعلم» بالرباط (30 نوفمبر – 2 ديسمبر 2026)، تحت عنوان «حوكمة المستقبل الرقمي لمؤسسات المعلومات والأرشيفات: التقنيات الذكية والتحولات الاستراتيجية». يضم العمل 11 ورقة بحثية، وكل ورقة متاحة أيضًا.", meta:"PDF · 184 صفحة · 2026", pdf:"assets/resources/afli37/afli37-full.part1.b64,assets/resources/afli37/afli37-full.part2.b64,assets/resources/afli37/afli37-full.part3.b64,assets/resources/afli37/afli37-full.part4.b64,assets/resources/afli37/afli37-full.part5.b64", filename:"afli-37-bahrain-papers-2026.pdf", cta:"قراءة العمل كاملًا"},
     {kind:"tool", kindLabel:"أداة عملية", title:"حاسبة كتر المؤلف", desc:"احسب رقم كتر للمؤلفين العرب وفق جدول جامعة بيروت الأمريكية، مع خطوات الحساب ونسخ فوري للنتيجة.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/cutter-author/", cta:"افتح الحاسبة"},
-    {kind:"tool", kindLabel:"أداة عملية", title:"تنزيل شهادات حضور المحاضرات والورش", desc:"اكتب اسمك كما تريده أن يظهر على الشهادة، ونزّلها مباشرة بصيغة صورة أو PDF من هاتفك أو حاسوبك.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/certificate-download/", cta:"نزّل شهادتك"},
+    {kind:"tool", kindLabel:"أداة عملية", title:"تنزيل شهادات حضور المحاضرات والورش", desc:"اكتب اسمك كما تريده أن يظهر على الشهادة، ونزّلها مباشرة بصيغة صورة أو PDF من هاتفك أو حاسوبك.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/certificate-download/?v=29", cta:"نزّل شهادتك"},
   ];
 
   var resCount = $("#resCount");
