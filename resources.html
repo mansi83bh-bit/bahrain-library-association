@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=22" />
+<link rel="stylesheet" href="style.css?v=23" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -84,6 +84,20 @@
         <p style="margin:0 0 14px;font-weight:600;color:var(--ink)">لا توجد موارد مطابقة لبحثك في هذا النموذج.</p>
         <button class="btn btn-green" type="button" id="resReset">عرض جميع الموارد</button>
       </div>
+      <div class="papers" id="afli37-papers">
+        <div class="papers-head reveal">
+          <div>
+            <h3>أوراق مؤتمر اعلم 37 — كل ورقة على حدة</h3>
+            <p>11 ورقة بحثية لأعضاء الجمعية، لكل ورقة قراءة وتنزيل خاص بها.</p>
+          </div>
+          <input class="papers-search" id="papersSearch" type="search" placeholder="ابحث بعنوان الورقة أو اسم المؤلف…" aria-label="بحث في أوراق المؤتمر" />
+        </div>
+        <div class="papers-list" id="papersList"></div>
+        <div class="res-empty" id="papersEmpty">
+          <p style="margin:0;font-weight:600;color:var(--ink)">لا توجد ورقة مطابقة لبحثك.</p>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -183,6 +197,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=22"></script>
+<script src="script.js?v=23"></script>
 </body>
 </html>

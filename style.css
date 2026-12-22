@@ -719,3 +719,31 @@ article[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 .ev-upcoming{background:#FDEBDD;color:#9A4A08}
 .ev-card.upcoming{outline:2px solid var(--orange);outline-offset:-2px}
 .ev-card.upcoming .ph img{width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff}
+
+/* AFLI 37 work + papers */
+.res-cover{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.res-actions .btn{flex:1;justify-content:center;white-space:nowrap}
+.btn-outline{background:var(--surface);color:var(--green-dark);border:1.5px solid var(--green)}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange)}
+.papers{margin-top:44px}
+.papers-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.papers-head h3{margin:0;font-size:1.35rem}
+.papers-head p{margin:6px 0 0;color:var(--muted)}
+.papers-search{width:min(340px,100%);padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;min-height:48px}
+.papers-list{display:flex;flex-direction:column;gap:12px}
+.paper{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.paper.hide{display:none}
+.paper-num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--green) 14%,var(--surface));color:var(--green-dark);font-weight:800;display:flex;align-items:center;justify-content:center}
+.paper-main{flex:1;min-width:0}
+.paper-main h3{margin:0;font-size:1.02rem;line-height:1.75}
+.paper-authors{margin:2px 0 0;color:var(--orange);font-weight:700}
+.paper-meta{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.paper-actions{display:flex;gap:8px;flex:0 0 auto}
+.paper-actions .btn{white-space:nowrap}
+.anchor-highlight{outline:3px solid var(--orange);outline-offset:3px}
+@media (max-width:640px){
+  .paper{flex-wrap:wrap}
+  .paper-actions{width:100%}
+  .paper-actions .btn{flex:1;justify-content:center}
+}
