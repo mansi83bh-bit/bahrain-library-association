@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=23" />
+<link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -66,24 +66,13 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="sec-kicker">الموارد المهنية</p>
-          <h2 id="resTitle">موارد مميزة تخدم عملك اليومي</h2>
-          <p class="sec-sub">صفِّ حسب النوع أو استخدم بحث الواجهة في الأعلى للوصول السريع إلى ما تحتاجه.</p>
+          <p class="sec-kicker">الموارد العلمية والمهنية</p>
+          <h2 id="resTitle">الأوراق العلمية وأوراق المؤتمرات أولًا</h2>
+          <p class="sec-sub">أعمال المؤتمرات والأوراق البحثية في المقدمة دائمًا، والأدوات والخدمات في قسم جانبي أسفل الصفحة.</p>
         </div>
         <span class="sec-link" id="resCount" aria-live="polite"></span>
       </div>
-      <div class="filter-row reveal" role="group" aria-label="تصفية الموارد حسب النوع">
-        <button class="fchip" type="button" data-filter="all" aria-pressed="true">الكل</button>
-        <button class="fchip" type="button" data-filter="guide" aria-pressed="false">أدلة إرشادية</button>
-        <button class="fchip" type="button" data-filter="tool" aria-pressed="false">أدوات عملية</button>
-        <button class="fchip" type="button" data-filter="study" aria-pressed="false">دراسات وأبحاث</button>
-        <button class="fchip" type="button" data-filter="video" aria-pressed="false">محاضرات مسجلة</button>
-      </div>
-      <div class="res-grid" id="resGrid"></div>
-      <div class="res-empty" id="resEmpty">
-        <p style="margin:0 0 14px;font-weight:600;color:var(--ink)">لا توجد موارد مطابقة لبحثك في هذا النموذج.</p>
-        <button class="btn btn-green" type="button" id="resReset">عرض جميع الموارد</button>
-      </div>
+      <div class="featured-work" id="featuredWork"></div>
       <div class="papers" id="afli37-papers">
         <div class="papers-head reveal">
           <div>
@@ -97,7 +86,29 @@
           <p style="margin:0;font-weight:600;color:var(--ink)">لا توجد ورقة مطابقة لبحثك.</p>
         </div>
       </div>
-
+      <div class="res-block">
+        <div class="papers-head reveal">
+          <div>
+            <h3>أدلة ودراسات مكتوبة</h3>
+            <p>مواد مكتوبة تخدم عملك اليومي.</p>
+          </div>
+        </div>
+        <div class="filter-row reveal" role="group" aria-label="تصفية الموارد المكتوبة حسب النوع">
+          <button class="fchip" type="button" data-filter="all" aria-pressed="true">الكل</button>
+          <button class="fchip" type="button" data-filter="guide" aria-pressed="false">أدلة إرشادية</button>
+          <button class="fchip" type="button" data-filter="study" aria-pressed="false">دراسات وأبحاث</button>
+        </div>
+        <div class="res-grid" id="resGrid"></div>
+        <div class="res-empty" id="resEmpty">
+          <p style="margin:0 0 14px;font-weight:600;color:var(--ink)">لا توجد موارد مطابقة لبحثك.</p>
+          <button class="btn btn-green" type="button" id="resReset">عرض جميع الموارد</button>
+        </div>
+      </div>
+      <aside class="tools-side" aria-labelledby="toolsTitle">
+        <h3 id="toolsTitle">أدوات وخدمات جانبية</h3>
+        <p>أدوات مساعدة سريعة، ليست المحتوى الرئيسي للموارد.</p>
+        <div class="tools-grid" id="toolsGrid"></div>
+      </aside>
     </div>
   </section>
 
@@ -197,6 +208,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=23"></script>
+<script src="script.js?v=24"></script>
 </body>
 </html>
