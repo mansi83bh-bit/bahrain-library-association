@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=34" />
+<link rel="stylesheet" href="style.css?v=35" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -113,9 +113,19 @@
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <nav aria-label="روابط الموقع">
-        <h3>الموقع</h3>
-        <ul>
+      <div class="foot-brand">
+        <a class="foot-logo" href="index.html" aria-label="جمعية المكتبات والمعلومات البحرينية — الرئيسية">
+          <img src="logo-clear.png" alt="شعار جمعية المكتبات والمعلومات البحرينية" width="1512" height="860" loading="lazy" />
+        </a>
+        <p>أول جمعية متخصصة بالمكتبات والمعلومات في الخليج العربي، تأسست في مملكة البحرين عام 1994، وتخدم أخصائيي المكتبات ومراكز المعلومات.</p>
+        <div class="foot-tools">
+          <a href="https://mansi83bh-bit.github.io/certificate-download/?v=30" target="_blank" rel="noopener">تنزيل الشهادة</a>
+          <a href="https://mansi83bh-bit.github.io/cutter-author/" target="_blank" rel="noopener">كتر المؤلف</a>
+        </div>
+      </div>
+      <nav class="foot-col" aria-label="روابط الموقع">
+        <h3>أقسام الموقع</h3>
+        <ul class="foot-links">
           <li><a href="index.html">الصفحة الرئيسية</a></li>
           <li><a href="news.html">أخبار الجمعية</a></li>
           <li><a href="events.html">الفعاليات والورش</a></li>
@@ -126,31 +136,16 @@
           <li><a href="contact.html">تواصل معنا</a></li>
         </ul>
       </nav>
-      <nav aria-label="خدمات الأعضاء">
-        <h3>خدمات الأعضاء</h3>
-        <ul>
-          <li><a href="membership.html">طلب عضوية مجانية</a></li>
-          <li><a href="events.html">التسجيل في الفعاليات</a></li>
-          <li><a href="https://mansi83bh-bit.github.io/certificate-download/?v=30" target="_blank" rel="noopener">تنزيل شهادات الحضور</a></li>
-          <li><a href="https://mansi83bh-bit.github.io/cutter-author/" target="_blank" rel="noopener">حاسبة كتر المؤلف</a></li>
+      <div class="foot-col">
+        <h3>قنوات التواصل الرسمية</h3>
+        <ul class="foot-channels">
+          <li><a href="https://twitter.com/bliabahrain" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.28 4.28 0 0 0 1.88-2.37 8.56 8.56 0 0 1-2.71 1.04 4.27 4.27 0 0 0-7.27 3.9A12.12 12.12 0 0 1 3.1 4.9a4.27 4.27 0 0 0 1.32 5.7 4.24 4.24 0 0 1-1.93-.53v.05a4.27 4.27 0 0 0 3.42 4.19 4.3 4.3 0 0 1-1.93.07 4.27 4.27 0 0 0 3.99 2.97A8.58 8.58 0 0 1 2 18.58a12.07 12.07 0 0 0 6.54 1.92c7.85 0 12.14-6.5 12.14-12.14 0-.19 0-.37-.01-.55A8.67 8.67 0 0 0 22.46 6Z"/></svg><span>تويتر</span></a></li>
+          <li><a href="https://www.facebook.com/bliabahrain1" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.37-2.88H13.5V9.78c0-.83.23-1.4 1.43-1.4h1.53V5.8c-.27-.04-1.18-.12-2.24-.12-2.22 0-3.74 1.36-3.74 3.84v2.1H8v2.88h2.48v7.4a10 10 0 0 0 3.02 0Z"/></svg><span>فيسبوك</span></a></li>
+          <li><a href="https://instagram.com/bliabahrain" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg><span>إنستغرام</span></a></li>
+          <li><a href="https://www.youtube.com/channel/UCEpjSP4vVzUiQqptqkCIp1w" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.12-2.12C19 4.55 12 4.55 12 4.55s-7 0-8.88.53A3 3 0 0 0 1 7.2 31.3 31.3 0 0 0 .46 12 31.3 31.3 0 0 0 1 16.8a3 3 0 0 0 2.12 2.12c1.88.53 8.88.53 8.88.53s7 0 8.88-.53A3 3 0 0 0 23 16.8 31.3 31.3 0 0 0 23.54 12 31.3 31.3 0 0 0 23 7.2ZM9.75 15.57V8.43L15.5 12l-5.75 3.57Z"/></svg><span>يوتيوب</span></a></li>
+          <li><a href="mailto:blia.info94@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><span>البريد الإلكتروني</span><span class="foot-mail" dir="ltr">blia.info94@gmail.com</span></a></li>
         </ul>
-      </nav>
-      <div>
-        <h3>تواصل معنا</h3>
-        <ul class="foot-contact">
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <span>المنامة، مملكة البحرين</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
-            <span><a href="mailto:blia.info94@gmail.com" dir="ltr">blia.info94@gmail.com</a><span class="foot-social" aria-label="أدوات التواصل الرسمية"><a href="https://twitter.com/bliabahrain" target="_blank" rel="noopener" aria-label="تويتر" title="تويتر"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.28 4.28 0 0 0 1.88-2.37 8.56 8.56 0 0 1-2.71 1.04 4.27 4.27 0 0 0-7.27 3.9A12.12 12.12 0 0 1 3.1 4.9a4.27 4.27 0 0 0 1.32 5.7 4.24 4.24 0 0 1-1.93-.53v.05a4.27 4.27 0 0 0 3.42 4.19 4.3 4.3 0 0 1-1.93.07 4.27 4.27 0 0 0 3.99 2.97A8.58 8.58 0 0 1 2 18.58a12.07 12.07 0 0 0 6.54 1.92c7.85 0 12.14-6.5 12.14-12.14 0-.19 0-.37-.01-.55A8.67 8.67 0 0 0 22.46 6Z"/></svg><span>تويتر</span></a><a href="https://www.facebook.com/bliabahrain1" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.37-2.88H13.5V9.78c0-.83.23-1.4 1.43-1.4h1.53V5.8c-.27-.04-1.18-.12-2.24-.12-2.22 0-3.74 1.36-3.74 3.84v2.1H8v2.88h2.48v7.4a10 10 0 0 0 3.02 0Z"/></svg><span>فيسبوك</span></a><a href="https://instagram.com/bliabahrain" target="_blank" rel="noopener" aria-label="إنستغرام" title="إنستغرام"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg><span>إنستغرام</span></a><a href="https://www.youtube.com/channel/UCEpjSP4vVzUiQqptqkCIp1w" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.12-2.12C19 4.55 12 4.55 12 4.55s-7 0-8.88.53A3 3 0 0 0 1 7.2 31.3 31.3 0 0 0 .46 12 31.3 31.3 0 0 0 1 16.8a3 3 0 0 0 2.12 2.12c1.88.53 8.88.53 8.88.53s7 0 8.88-.53A3 3 0 0 0 23 16.8 31.3 31.3 0 0 0 23.54 12 31.3 31.3 0 0 0 23 7.2ZM9.75 15.57V8.43L15.5 12l-5.75 3.57Z"/></svg><span>يوتيوب</span></a><a href="mailto:blia.info94@gmail.com" aria-label="البريد الإلكتروني" title="البريد الإلكتروني"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><span>البريد الإلكتروني</span></a></span></span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>الأحد – الخميس، 8 صباحًا – 2 ظهرًا</span>
-          </li>
-        </ul>
+        <p class="foot-place">المنامة، مملكة البحرين</p>
       </div>
     </div>
     <div class="foot-bottom">
@@ -203,6 +198,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=34"></script>
+<script src="script.js?v=35"></script>
 </body>
 </html>
