@@ -44,7 +44,8 @@
   function resourceCard(r, i, visible){
     var action = r.pdf
       ? '<div class="res-actions"><button class="btn btn-green" type="button" data-pdf="'+r.pdf+'" data-filename="'+r.filename+'" data-mode="read">قراءة داخل الموقع</button>'
-        + '<button class="btn btn-outline" type="button" data-pdf="'+r.pdf+'" data-filename="'+r.filename+'" data-mode="download">تنزيل PDF</button></div>'
+        + '<button class="btn btn-outline" type="button" data-pdf="'+r.pdf+'" data-filename="'+r.filename+'" data-mode="download" data-counter="'+(r.id === "afli37" ? "afli37-full" : r.id)+'">تنزيل PDF</button></div>'
+      + '<p class="dl-count" data-dl-count="'+(r.id === "afli37" ? "afli37-full" : r.id)+'" aria-live="polite"></p>'
       : r.url
       ? '<a class="go" href="'+r.url+'" target="_blank" rel="noopener">'+r.cta+' <span aria-hidden="true">\u2190</span></a>'
       : '<button class="go" type="button" data-res="'+i+'">'+r.cta+' <span aria-hidden="true">\u2190</span></button>';
@@ -91,10 +92,11 @@
         + '<span class="paper-num" aria-hidden="true">'+p.n+'</span>'
         + '<div class="paper-main"><h3>'+p.title+'</h3>'
         + '<p class="paper-authors">'+p.authors+'</p>'
-        + '<p class="paper-meta">ورقة بحثية · '+p.pages+' صفحة · مؤتمر اعلم 37 · 2026</p></div>'
+        + '<p class="paper-meta">ورقة بحثية · '+p.pages+' صفحة · مؤتمر اعلم 37 · 2026</p>'
+        + '<p class="dl-count" data-dl-count="afli37-paper-'+String(p.n).padStart(2,"0")+'" aria-live="polite"></p></div>'
         + '<div class="paper-actions">'
         + '<button class="btn btn-green" type="button" data-pdf="'+p.pdf+'" data-filename="'+p.filename+'" data-mode="read">قراءة</button>'
-        + '<button class="btn btn-outline" type="button" data-pdf="'+p.pdf+'" data-filename="'+p.filename+'" data-mode="download">تنزيل</button>'
+        + '<button class="btn btn-outline" type="button" data-pdf="'+p.pdf+'" data-filename="'+p.filename+'" data-mode="download" data-counter="afli37-paper-'+String(p.n).padStart(2,"0")+'">تنزيل</button>'
         + '</div></article>';
     }).join("");
     if(papersEmpty) papersEmpty.classList.toggle("show", shown === 0);
@@ -103,6 +105,7 @@
       countLabel(afliPapers.length, "ورقة بحثية واحدة", "ورقتان بحثيتان", "أوراق بحثية", "ورقة بحثية")
       + " لأعضاء الجمعية، لكل ورقة قراءة وتنزيل خاص بها.";
     bindPdfButtons(papersList);
+    if(typeof loadDownloadCounts === "function") loadDownloadCounts();
   }
   if(papersSearch) papersSearch.addEventListener("input", renderPapers);
 
@@ -140,6 +143,7 @@
             var a = document.createElement("a");
             a.href = url; a.download = filename;
             document.body.appendChild(a); a.click(); a.remove();
+            hitDownloadCounter(b.getAttribute("data-counter"));
           }
         }).catch(function(){
           b.disabled = false; b.textContent = label;
@@ -149,8 +153,71 @@
       });
     });
   }
+
+  /* ---------- download counters (PDF) + video views ----------
+     PDF downloads are counted by the free Abacus counter service
+     (no account): GET /get/<ns>/<key> reads, /hit/<ns>/<key> adds one.
+     Only an actual download click hits the counter; reading inside
+     the site does not. Counts start from installation (23 Dec 2026).
+     Video views are the real YouTube counts in assets/video-views.json,
+     refreshed by the scheduled job association-video-views. */
+  var COUNTER_NS = "blia-bahrain-library";
+  var COUNTER_API = "https://abacus.jasoncameron.dev";
+  function dlCountText(n){
+    return "عدد مرات التنزيل: " + n.toLocaleString("en-US");
+  }
+  function showDownloadCount(key, n){
+    $$('[data-dl-count="'+key+'"]').forEach(function(el){
+      el.textContent = dlCountText(n);
+    });
+  }
+  function loadDownloadCounts(){
+    var keys = {};
+    $$("[data-dl-count]").forEach(function(el){ keys[el.getAttribute("data-dl-count")] = 1; });
+    Object.keys(keys).forEach(function(key){
+      fetch(COUNTER_API + "/get/" + COUNTER_NS + "/" + key)
+        .then(function(r){ return r.ok ? r.json() : {value: 0}; })
+        .then(function(d){ showDownloadCount(key, d.value || 0); })
+        .catch(function(){ /* leave blank if the counter is unreachable */ });
+    });
+  }
+  function hitDownloadCounter(key){
+    if(!key) return;
+    fetch(COUNTER_API + "/hit/" + COUNTER_NS + "/" + key)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ if(d && typeof d.value === "number") showDownloadCount(key, d.value); })
+      .catch(function(){});
+  }
+  function viewsText(n){
+    if(n === 1) return "مشاهدة واحدة على يوتيوب";
+    if(n === 2) return "مشاهدتان على يوتيوب";
+    return n.toLocaleString("en-US") + " " + (n >= 3 && n <= 10 ? "مشاهدات" : "مشاهدة") + " على يوتيوب";
+  }
+  function loadVideoViews(){
+    var cards = $$(".rec[data-video]");
+    if(!cards.length) return;
+    fetch("assets/video-views.json", {cache: "no-cache"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !d.views) return;
+        cards.forEach(function(card){
+          var n = d.views[card.getAttribute("data-video")];
+          if(typeof n !== "number") return;
+          var body = $(".rbody", card), watch = $(".watch", card);
+          if(!body || $(".views", card)) return;
+          var el = document.createElement("span");
+          el.className = "views";
+          el.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> ' + viewsText(n);
+          if(watch) body.insertBefore(el, watch); else body.appendChild(el);
+        });
+      })
+      .catch(function(){});
+  }
+
   renderPapers();
   renderResources();
+  loadDownloadCounts();
+  loadVideoViews();
   bindPdfButtons(document);
 
   /* highlight anchored card (from site search) */
