@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=40" />
+<link rel="stylesheet" href="style.css?v=41" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -58,7 +58,7 @@
         <div class="papers-head reveal">
           <div>
             <h3>أوراق مؤتمر اعلم 37</h3>
-            <p>11 ورقة بحثية لأعضاء الجمعية، لكل ورقة قراءة وتنزيل خاص بها.</p>
+            <p id="papersCountText" aria-live="polite"></p>
           </div>
           <input class="papers-search" id="papersSearch" type="search" placeholder="ابحث بعنوان الورقة أو اسم المؤلف…" aria-label="بحث في أوراق المؤتمر" />
         </div>
@@ -69,7 +69,7 @@
       </div>
       <aside class="tools-side" aria-labelledby="toolsTitle">
         <h3 id="toolsTitle">أدوات وخدمات</h3>
-        <p>أدوات مساعدة سريعة.</p>
+        <p>أدوات مساعدة سريعة. <span id="toolsCount" aria-live="polite"></span></p>
         <div class="tools-grid" id="toolsGrid"></div>
       </aside>
     </div>
@@ -156,6 +156,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=40"></script>
+<script src="script.js?v=41"></script>
 </body>
 </html>
