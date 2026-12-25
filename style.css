@@ -6,7 +6,7 @@
   --ink:#2B1A1A; --muted:#6B5A52; --line:#EFE0CB;
   --shadow:0 18px 44px -18px rgba(120,20,25,.28);
   --shadow-sm:0 8px 24px -12px rgba(120,20,25,.25);
-  --radius:20px; --header-h:112px;
+  --radius:20px; --header-h:133px;
   --font-head:"Noto Kufi Arabic","Tajawal",system-ui,sans-serif;
   --font-body:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;
 }
@@ -57,10 +57,10 @@ header.site{
 .header-in{height:100%;display:flex;align-items:center;gap:26px}
 .brand{display:flex;align-items:center;flex-shrink:0;min-height:48px}
 .brand-name{display:inline-block;line-height:1.45}
-.brand-name strong{display:block;font-size:1.4rem;font-weight:800;line-height:1.6;color:#A87B24;white-space:nowrap}
+.brand-name strong{display:block;font-size:1.68rem;font-weight:800;line-height:1.6;color:#A87B24;white-space:nowrap}
 .brand-name span{display:block;font-size:.72rem;font-weight:700;white-space:nowrap;color:#111;letter-spacing:.01em;text-align:justify;text-align-last:justify}
 .brand-logo-link{display:flex;align-items:center;flex-shrink:0}
-.brand-logo{width:auto;height:104px;flex-shrink:0;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.brand-logo{width:auto;height:125px;flex-shrink:0;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
 nav.main{margin-inline-start:auto}
 nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav.main a{display:block;padding:10px 9px;border-radius:999px;font-weight:600;font-size:.9rem;white-space:nowrap;color:var(--ink);position:relative;transition:background .2s,color .2s}
@@ -559,9 +559,9 @@ footer ul{list-style:none;margin:0;padding:0}
   .eyebrow{font-size:clamp(.56rem,2.62vw,.8rem);line-height:1.7;border-radius:999px;padding:7px 7px;gap:5px;white-space:nowrap;max-width:100%}
   .eyebrow .dot{width:6px;height:6px}
   .hero-lead{font-size:1.08rem}
-  .brand-name strong{font-size:1.05rem;white-space:normal}
+  .brand-name strong{font-size:1.26rem;white-space:normal}
   .brand-name span{font-size:.62rem}
-  .brand-logo{height:86px}
+  .brand-logo{height:103px}
   .svc-grid,.res-grid,.news-grid{grid-template-columns:1fr}
   .hero-ctas .btn{flex:1 1 100%}
   .searchbox button[type=submit]{padding-inline:19px}
@@ -683,14 +683,14 @@ article[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
   .header-in{gap:8px}
   .search-btn{width:44px;height:44px;min-height:44px}
 }
-@media(max-width:340px){.brand-name strong{font-size:.85rem}.brand-logo{height:68px}}
+@media(max-width:340px){.brand-name strong{font-size:1.02rem}.brand-logo{height:82px}}
 .search-panel input::-webkit-search-cancel-button,.searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 @media(max-width:1500px){
-  :root{--header-h:96px}
+  :root{--header-h:113px}
   .header-in{gap:14px}
-  .brand-name strong{font-size:1.02rem}
+  .brand-name strong{font-size:1.22rem}
   .brand-name span{font-size:.67rem}
-  .brand-logo{height:86px}
+  .brand-logo{height:103px}
   nav.main a{padding:9px 6px;font-size:.84rem}
   .btn-join{display:none}
   .search-btn-label{display:none}
@@ -698,7 +698,7 @@ article[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 }
 /* nav sections always visible in the top bar; no dropdown menu (Aqeel, 23 Dec 2026) */
 @media(max-width:1420px){
-  :root{--header-h:142px}
+  :root{--header-h:159px}
   header.site{height:auto}
   .header-in{flex-wrap:wrap;row-gap:2px;padding-block:8px 6px}
   .brand{order:1}
@@ -710,8 +710,8 @@ article[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
   nav.main li{flex-shrink:0}
   nav.main a{padding:8px 10px;font-size:.88rem}
 }
-@media(max-width:560px){.header-in{gap:6px;width:calc(100% - 20px)}.brand{flex:1 1 0;min-width:0}.brand-name{display:block}.brand-name strong{font-size:.95rem;white-space:normal;line-height:1.5}.brand-logo{height:75px} .brand-logo-link{order:2}nav.main{order:3;flex:1 1 calc(100% - 54px);min-width:0}.search-btn{order:4;margin-inline-start:0;width:42px;height:42px;min-height:42px}}
-@media(max-width:340px){.brand-name strong{font-size:.85rem}.brand-logo{height:68px}}
+@media(max-width:560px){.header-in{gap:6px;width:calc(100% - 20px)}.brand{flex:1 1 0;min-width:0}.brand-name{display:block}.brand-name strong{font-size:1.14rem;white-space:normal;line-height:1.5}.brand-logo{height:90px} .brand-logo-link{order:2}nav.main{order:3;flex:1 1 calc(100% - 54px);min-width:0}.search-btn{order:4;margin-inline-start:0;width:42px;height:42px;min-height:42px}}
+@media(max-width:340px){.brand-name strong{font-size:1.02rem}.brand-logo{height:82px}}
 .ev-upcoming{background:#FAF0DC;color:#8A6420}
 .ev-card.upcoming{outline:2px solid var(--orange);outline-offset:-2px}
 .ev-card.upcoming .ph img{width:100%;height:auto;max-height:560px;object-fit:contain;background:#fff}
