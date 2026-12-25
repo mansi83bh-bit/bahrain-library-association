@@ -500,7 +500,7 @@
       $("#playerMonth").textContent = card.getAttribute("data-month");
       $("#playerTitle").textContent = card.getAttribute("data-title");
       var presenter = card.getAttribute("data-presenter");
-      $("#playerPresenter").textContent = presenter ? (presenter.indexOf("مقابلة") === 0 ? presenter : "تقديم: " + presenter) : "من قناة الجمعية على يوتيوب";
+      $("#playerPresenter").textContent = presenter ? (presenter.indexOf("مقابلة") === 0 ? presenter : "تقديم: " + presenter) : "";
       loadVideo(currentVideo, true);
       player.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"});
     });
