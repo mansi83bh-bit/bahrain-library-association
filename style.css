@@ -697,6 +697,7 @@ article[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
   .search-btn{width:48px;padding:0;justify-content:center}
 }
 /* nav sections always visible in the top bar; no dropdown menu (Aqeel, 23 Dec 2026) */
+@media(max-width:1750px){.btn-join{display:none}.search-btn-label{display:none}.search-btn{width:48px;padding:0;justify-content:center}}
 @media(max-width:1420px){
   :root{--header-h:159px}
   header.site{height:auto}
@@ -771,3 +772,51 @@ article[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 .rec .views svg{color:var(--orange);flex-shrink:0}
 .dl-count{margin:2px 0 0;color:var(--muted);font-size:.88rem;font-weight:700}
 .dl-count:empty{display:none}
+
+
+/* ===== header v50: bigger name right, bigger logo left, clear of nav (Aqeel, 26 Dec 2026) ===== */
+:root{--header-h:172px}
+header.site{height:auto}
+.header-in{height:auto;width:min(1720px,100% - 48px);flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:10px;padding-inline:18px}
+.brand{order:1;flex:0 1 440px;padding-inline-end:20px;border-inline-end:2px solid var(--line)}
+.brand-name strong{font-size:1.88rem;line-height:1.55;white-space:normal;max-width:440px}
+nav.main a{padding:9px 4px;font-size:.83rem}
+nav.main{order:2;margin-inline-start:0}
+.brand-logo-link{order:3;margin-inline-start:auto;padding-inline-start:10px}
+.brand-logo{height:144px;width:auto}
+.search-btn{order:4;margin-inline-start:0}
+.btn-join{order:5}
+@media(max-width:1500px){
+  .brand{flex-basis:410px}
+  .brand-name strong{font-size:1.74rem;max-width:390px}
+  .brand-logo{height:136px}
+  nav.main a{padding:9px 3px;font-size:.79rem}
+}
+@media(max-width:1750px){.btn-join{display:none}.search-btn-label{display:none}.search-btn{width:48px;padding:0;justify-content:center}}
+@media(max-width:1420px){
+  :root{--header-h:228px}
+  .header-in{row-gap:2px;padding-block:10px 6px}
+  .brand{order:1}
+  .search-btn{order:2;margin-inline-start:auto}
+  .brand-logo-link{order:3;margin-inline-start:0}
+  nav.main{order:4;flex:1 1 100%;min-width:0}
+  nav.main ul{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  nav.main ul::-webkit-scrollbar{display:none}
+  nav.main li{flex-shrink:0}
+}
+@media(max-width:560px){
+  :root{--header-h:214px}
+  .header-in{gap:2px 10px;width:calc(100% - 16px);padding-inline:8px}
+  .brand{flex:1 1 0;min-width:0;padding-inline-end:14px}
+  .brand-name{display:block}
+  .brand-name strong{font-size:1.34rem;line-height:1.55;max-width:none}
+  .brand-logo{height:104px}
+  .brand-logo-link{order:2;padding-inline-start:2px}
+  nav.main{order:3;flex:1 1 calc(100% - 54px);min-width:0}
+  .search-btn{order:4;margin-inline-start:0;width:42px;height:42px;min-height:42px}
+  nav.main a{padding:8px 10px;font-size:.88rem}
+}
+@media(max-width:340px){
+  .brand-name strong{font-size:1.18rem}
+  .brand-logo{height:92px}
+}
