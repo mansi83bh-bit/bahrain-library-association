@@ -487,7 +487,7 @@
 
   /* ---------- recordings player ---------- */
   var player = $("#player"), facade = $("#playerFacade");
-  var currentVideo = "CNcFsKZwpvA";
+  var currentVideo = "WEt3X0UcK5U";
   function loadVideo(id, autoplay){
     player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0' + (autoplay ? '&autoplay=1' : '') + '" title="تسجيل الويبينار" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   }
