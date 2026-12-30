@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=54" />
+<link rel="stylesheet" href="style.css?v=55" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -64,6 +64,20 @@
         <div class="papers-list" id="papersList"></div>
         <div class="res-empty" id="papersEmpty">
           <p style="margin:0;font-weight:600;color:var(--ink)">لا توجد ورقة مطابقة لبحثك.</p>
+        </div>
+      </div>
+      <div class="featured-work res-block" id="waraqaWork"></div>
+      <div class="papers" id="waraqa-papers">
+        <div class="papers-head reveal">
+          <div>
+            <h3>مقالات الوراقة — مؤتمر اعلم 34</h3>
+            <p id="waraqaCountText" aria-live="polite"></p>
+          </div>
+          <input class="papers-search" id="waraqaSearch" type="search" placeholder="ابحث بعنوان المقالة أو اسم المؤلف…" aria-label="بحث في مقالات الوراقة" />
+        </div>
+        <div class="papers-list" id="waraqaList"></div>
+        <div class="res-empty" id="waraqaEmpty">
+          <p style="margin:0;font-weight:600;color:var(--ink)">لا توجد مقالة مطابقة لبحثك.</p>
         </div>
       </div>
       <aside class="tools-side" aria-labelledby="toolsTitle">
@@ -155,6 +169,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=54"></script>
+<script src="script.js?v=55"></script>
 </body>
 </html>

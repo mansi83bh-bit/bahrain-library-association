@@ -34,6 +34,7 @@
   /* ---------- data ---------- */
   var resources = [
     {kind:"study", kindLabel:"أعمال مؤتمر", id:"afli37", img:"assets/resources/afli37-cover.svg", title:"الحضور العلمي البحريني في مؤتمر اعلم 37", desc:"مجموعة الأوراق العلمية لأعضاء الجمعية البحرينية للمكتبات والمعلومات والأرشيف، المقدمة في المؤتمر السنوي السابع والثلاثين للاتحاد العربي للمكتبات والمعلومات «اعلم» بالرباط (30 نوفمبر – 2 ديسمبر 2026)، تحت عنوان «حوكمة المستقبل الرقمي لمؤسسات المعلومات والأرشيفات: التقنيات الذكية والتحولات الاستراتيجية». يضم العمل {papers}، وكل ورقة متاحة أيضًا.", meta:"PDF · 184 صفحة · 2026", pdf:"assets/resources/afli37/afli37-full.part1.b64,assets/resources/afli37/afli37-full.part2.b64,assets/resources/afli37/afli37-full.part3.b64,assets/resources/afli37/afli37-full.part4.b64,assets/resources/afli37/afli37-full.part5.b64", filename:"afli-37-bahrain-papers-2026.pdf", cta:"قراءة العمل كاملًا"},
+    {kind:"study", kindLabel:"إصدار خاص", id:"waraqa34", img:"assets/resources/waraqa34-cover.svg", title:"الوراقة — إصدار خاص لمقالات مؤتمر اعلم 34", desc:"إصدار خاص لمقالات علمية بعد مشاركة وفد جمعية المكتبات والمعلومات البحرينية في المؤتمر الـ34 للاتحاد العربي للمكتبات والمعلومات «اعلم» بالرياض، تحت عنوان «المكتبات ومؤسسات المعلومات العربية ودورها في تعزيز الاقتصاد وريادة الأعمال». يضم الإصدار {waraqa}، وكل مقالة متاحة أيضًا بنسخة خاصة بصاحبها.", meta:"PDF · 17 صفحة", pdf:"assets/resources/waraqa34/waraqa34-full.pdf.b64", filename:"waraqa-afli-34.pdf", cta:"قراءة الإصدار كاملًا"},
     {kind:"tool", kindLabel:"أداة عملية", title:"حاسبة كتر المؤلف", desc:"احسب رقم كتر للمؤلفين العرب وفق جدول جامعة بيروت الأمريكية، مع خطوات الحساب ونسخ فوري للنتيجة.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/cutter-author/", cta:"افتح الحاسبة"},
     {kind:"tool", kindLabel:"أداة عملية", title:"تنزيل شهادات حضور المحاضرات والورش", desc:"اكتب اسمك كما تريده أن يظهر على الشهادة، ونزّلها مباشرة بصيغة صورة أو PDF من هاتفك أو حاسوبك.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/certificate-download/?v=30", cta:"نزّل شهادتك"},
   ];
@@ -44,8 +45,8 @@
   function resourceCard(r, i, visible){
     var action = r.pdf
       ? '<div class="res-actions"><button class="btn btn-green" type="button" data-pdf="'+r.pdf+'" data-filename="'+r.filename+'" data-mode="read">قراءة داخل الموقع</button>'
-        + '<button class="btn btn-outline" type="button" data-pdf="'+r.pdf+'" data-filename="'+r.filename+'" data-mode="download" data-counter="'+(r.id === "afli37" ? "afli37-full" : r.id)+'">تنزيل PDF</button></div>'
-      + '<p class="dl-count" data-dl-count="'+(r.id === "afli37" ? "afli37-full" : r.id)+'" aria-live="polite"></p>'
+        + '<button class="btn btn-outline" type="button" data-pdf="'+r.pdf+'" data-filename="'+r.filename+'" data-mode="download" data-counter="'+(r.id === "afli37" ? "afli37-full" : r.id === "waraqa34" ? "waraqa34-full" : r.id)+'">تنزيل PDF</button></div>'
+      + '<p class="dl-count" data-dl-count="'+(r.id === "afli37" ? "afli37-full" : r.id === "waraqa34" ? "waraqa34-full" : r.id)+'" aria-live="polite"></p>'
       : r.url
       ? '<a class="go" href="'+r.url+'" target="_blank" rel="noopener">'+r.cta+' <span aria-hidden="true">\u2190</span></a>'
       : '<button class="go" type="button" data-res="'+i+'">'+r.cta+' <span aria-hidden="true">\u2190</span></button>';
@@ -53,33 +54,38 @@
       + (r.img ? '<img class="res-cover" src="'+r.img+'" alt="غلاف '+r.title+'" loading="lazy" />' : '')
       + '<div class="res-body"><div class="top"><span class="kind kind-'+r.kind+'">'+r.kindLabel+'</span><span class="meta">'+r.meta+'</span></div>'
       + '<h3>'+r.title+'</h3><p>'+r.desc.replace("{papers}",
-          countLabel(afliPapers.length, "ورقة بحثية واحدة", "ورقتين بحثيتين", "أوراق بحثية", "ورقة بحثية"))+'</p>' + action + '</div></article>';
+          countLabel(afliPapers.length, "ورقة بحثية واحدة", "ورقتين بحثيتين", "أوراق بحثية", "ورقة بحثية"))
+          .replace("{waraqa}", countLabel(waraqaPapers.length, "مقالة واحدة", "مقالتين", "مقالات", "مقالة"))+'</p>' + action + '</div></article>';
   }
   function renderResources(){
-    var featured = $("#featuredWork"), tools = $("#toolsGrid");
-    if(!featured && !tools) return;
-    var shown = 0, featuredHtml = "", toolsHtml = "";
+    var featured = $("#featuredWork"), waraqaFeatured = $("#waraqaWork"), tools = $("#toolsGrid");
+    if(!featured && !waraqaFeatured && !tools) return;
+    var shown = 0, featuredHtml = "", waraqaHtml = "", toolsHtml = "";
     resources.forEach(function(r, i){
       var matchText = !searchTerm || (r.title + " " + r.desc + " " + r.kindLabel).indexOf(searchTerm) !== -1;
       if(matchText) shown++;
       var card = resourceCard(r, i, matchText);
       if(r.id === "afli37") featuredHtml += card;
+      else if(r.id === "waraqa34") waraqaHtml += card;
       else if(r.kind === "tool") toolsHtml += card;
     });
     if(featured) featured.innerHTML = featuredHtml;
+    if(waraqaFeatured) waraqaFeatured.innerHTML = waraqaHtml;
     if(tools) tools.innerHTML = toolsHtml;
     if(resCount) resCount.textContent =
-      countLabel(resources.length + afliPapers.length, "مورد واحد", "موردان", "موارد", "موردًا");
+      countLabel(resources.length + afliPapers.length + waraqaPapers.length, "مورد واحد", "موردان", "موارد", "موردًا");
     var toolsCount = $("#toolsCount");
     if(toolsCount) toolsCount.textContent = "(" + countLabel(
       resources.filter(function(r){ return r.kind === "tool"; }).length,
       "أداة واحدة", "أداتان", "أدوات", "أداة") + ")";
     if(featured) bindPdfButtons(featured);
+    if(waraqaFeatured) bindPdfButtons(waraqaFeatured);
     if(tools) bindPdfButtons(tools);
   }
 
   /* ---------- AFLI 37 papers (each paper read/download) ---------- */
   var afliPapers = [{"n": 1, "title": "استشراف المستقبل والتوجهات الاستراتيجية للمكتبات العامة البحرينية في ظل تطور تطبيقات الذكاء الاصطناعي", "authors": "أ. حسين محمد إبراهيم الفردان، د. أحمد عطية الموالي", "pages": 16, "pdf": "assets/resources/afli37/paper-01.pdf.b64", "filename": "afli-37-paper-01.pdf"}, {"n": 2, "title": "حوكمة البيانات في المكتبات الرقمية: دراسة حالة مشروع المستودع المؤسسي في دارة محمد جابر الأنصاري", "authors": "علي حسن معيوف", "pages": 16, "pdf": "assets/resources/afli37/paper-02.pdf.b64", "filename": "afli-37-paper-02.pdf"}, {"n": 3, "title": "استراتيجيات المكتبات الأكاديمية في حماية الملكية الفكرية في ظل ثورة الذكاء الاصطناعي: مملكة البحرين نموذجًا", "authors": "فجر يوسف البوسميط", "pages": 12, "pdf": "assets/resources/afli37/paper-03.pdf.b64", "filename": "afli-37-paper-03.pdf"}, {"n": 4, "title": "التحديات الأخلاقية للذكاء الاصطناعي التوليدي، وأثره في النتاج الفكري البحريني: دراسة لوجهة نظر إدارة مركز محمد جابر الأنصاري", "authors": "معصومة يوسف أحمد", "pages": 16, "pdf": "assets/resources/afli37/paper-04.pdf.b64", "filename": "afli-37-paper-04.pdf"}, {"n": 5, "title": "نحو تكامل مؤسسات المعلومات الوطنية والحوكمة الرقمية المدعومة بالذكاء الاصطناعي في مملكة البحرين", "authors": "أ. حسين أحمد السماك", "pages": 22, "pdf": "assets/resources/afli37/paper-05.pdf.b64", "filename": "afli-37-paper-05.pdf"}, {"n": 6, "title": "أثر توظيف أدوات الذكاء الاصطناعي على استخدام قواعد البيانات الإلكترونية لدى طلبة الجامعة الخليجية: قاعدة بيانات المنهل أنموذجًا", "authors": "يوسف أحمد حسن الشيخ", "pages": 10, "pdf": "assets/resources/afli37/paper-06.pdf.b64", "filename": "afli-37-paper-06.pdf"}, {"n": 7, "title": "إدارة التغيير وبناء الجدارات المهنية: نموذج مكتبة نادي الخريجين للتحول المؤسسي", "authors": "أ. ليلى عيسى المشيمع", "pages": 16, "pdf": "assets/resources/afli37/paper-07.pdf.b64", "filename": "afli-37-paper-07.pdf"}, {"n": 8, "title": "استراتيجيات الحفظ الرقمي في المكتبات: تبني المعايير الدولية والمنهجيات المبتكرة لضمان استدامة التراث الرقمي: مكتبة بابكو نموذجًا", "authors": "حمزة عيد بسيرة", "pages": 14, "pdf": "assets/resources/afli37/paper-08.pdf.b64", "filename": "afli-37-paper-08.pdf"}, {"n": 9, "title": "استشراف مستقبل حماية البيانات والخصوصية وحوكمتها في المكتبات بمملكة البحرين حتى عام 2031م", "authors": "حسين علي حسن", "pages": 12, "pdf": "assets/resources/afli37/paper-09.pdf.b64", "filename": "afli-37-paper-09.pdf"}, {"n": 10, "title": "تحليل فاعلية البرامج التدريبية في تأهيل اختصاصيي المعلومات والأرشيفيين: دراسة تطبيقية في جمعية المكتبات والمعلومات البحرينية", "authors": "محمد جاسم الموالني", "pages": 16, "pdf": "assets/resources/afli37/paper-10.pdf.b64", "filename": "afli-37-paper-10.pdf"}, {"n": 11, "title": "توظيف تقنيات الذكاء الاصطناعي في مكتبة الجامعة الأمريكية بالبحرين: نحو تعزيز التعلم والبحث مع مراعاة البعد الأخلاقي", "authors": "باسم سعيد عبدالله", "pages": 14, "pdf": "assets/resources/afli37/paper-11.pdf.b64", "filename": "afli-37-paper-11.pdf"}];
+  var waraqaPapers = [{"n": 1, "title": "الثقافة والاستثمار بين الهواجس والأمنيات: المكتبات أنموذجًا", "authors": "د. عباس حسن القصاب", "pages": "2–3", "pdf": "assets/resources/waraqa34/article-01.pdf.b64", "filename": "waraqa-34-article-01.pdf"}, {"n": 2, "title": "دور التحول الرقمي في زمن الاقتصاد البنفسجي وأثره في الحفاظ على التراث والإنتاج الفكري في المكتبات الوطنية", "authors": "أ. حسين أحمد السماك", "pages": "3–6", "pdf": "assets/resources/waraqa34/article-02.pdf.b64", "filename": "waraqa-34-article-02.pdf"}, {"n": 3, "title": "أثر السياسات التسويقية في تعزيز الخطط الاستثمارية في المكتبات الأكاديمية", "authors": "أ. زهراء الفردان", "pages": "6–8", "pdf": "assets/resources/waraqa34/article-03.pdf.b64", "filename": "waraqa-34-article-03.pdf"}, {"n": 4, "title": "الاقتصاد الإبداعي (المكتبات نموذجًا)", "authors": "أ. حمزة عيد أحمد بسيرة", "pages": "8–9", "pdf": "assets/resources/waraqa34/article-04.pdf.b64", "filename": "waraqa-34-article-04.pdf"}, {"n": 5, "title": "أثر توظيف الذكاء الاصطناعي في المكتبات", "authors": "أ. آسيا موسى جعفر الحياكي", "pages": "10–11", "pdf": "assets/resources/waraqa34/article-05.pdf.b64", "filename": "waraqa-34-article-05.pdf"}, {"n": 6, "title": "دور مراكز مصادر التعلم في دعم نمو الاقتصاد البنفسجي في مدارس البحرين", "authors": "أ. علي حسن معيوف", "pages": "11–13", "pdf": "assets/resources/waraqa34/article-06.pdf.b64", "filename": "waraqa-34-article-06.pdf"}, {"n": 7, "title": "دور المكتبة الخضراء وأثرها في التنمية المستدامة", "authors": "أ. إيمان آل طوق، أ. حنان العكراوي", "pages": "13–15", "pdf": "assets/resources/waraqa34/article-07.pdf.b64", "filename": "waraqa-34-article-07.pdf"}, {"n": 8, "title": "دور مؤسسات المعلومات في مملكة البحرين نحو تعزيز الاقتصاد البنفسجي في ظل رؤية 2030", "authors": "أ. ليلى عيسى أحمد", "pages": "15–17", "pdf": "assets/resources/waraqa34/article-08.pdf.b64", "filename": "waraqa-34-article-08.pdf"}];
   var papersList = $("#papersList"), papersSearch = $("#papersSearch"), papersEmpty = $("#papersEmpty");
   function renderPapers(){
     if(!papersList) return;
@@ -89,9 +95,8 @@
       var match = !q || (p.title + " " + p.authors).indexOf(q) !== -1;
       if(match) shown++;
       return '<article class="paper'+(match ? "" : " hide")+'" id="paper-'+String(p.n).padStart(2,"0")+'">'
-        + '<span class="paper-num" aria-hidden="true">'+p.n+'</span>'
-        + '<div class="paper-main"><h3>'+p.title+'</h3>'
-        + '<p class="paper-authors">'+p.authors+'</p>'
+        + '<span class="paper-num" aria-hidden="true">'+p.authors.replace(/^(د\.|أ\.)\s*/,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join("")+'</span>'
+        + '<div class="paper-main"><p class="paper-authors">'+p.authors+'</p><h3>'+p.title+'</h3>'
         + '<p class="paper-meta">ورقة بحثية · '+p.pages+' صفحة · مؤتمر اعلم 37 · 2026</p>'
         + '<p class="dl-count" data-dl-count="afli37-paper-'+String(p.n).padStart(2,"0")+'" aria-live="polite"></p></div>'
         + '<div class="paper-actions">'
@@ -108,6 +113,34 @@
     if(typeof loadDownloadCounts === "function") loadDownloadCounts();
   }
   if(papersSearch) papersSearch.addEventListener("input", renderPapers);
+  var waraqaList = $("#waraqaList"), waraqaSearch = $("#waraqaSearch"), waraqaEmpty = $("#waraqaEmpty");
+  function renderWaraqa(){
+    if(!waraqaList) return;
+    var q = waraqaSearch ? waraqaSearch.value.trim() : "";
+    var shown = 0;
+    waraqaList.innerHTML = waraqaPapers.map(function(p){
+      var match = !q || (p.title + " " + p.authors).indexOf(q) !== -1;
+      if(match) shown++;
+      var initials = p.authors.replace(/^(د\.|أ\.)\s*/,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join("");
+      return '<article class="paper'+(match ? "" : " hide")+'" id="waraqa-article-'+String(p.n).padStart(2,"0")+'">'
+        + '<span class="paper-num" aria-hidden="true">'+initials+'</span>'
+        + '<div class="paper-main"><p class="paper-authors">'+p.authors+'</p><h3>'+p.title+'</h3>'
+        + '<p class="paper-meta">مقالة علمية · الوراقة · مؤتمر اعلم 34 · صفحات الإصدار '+p.pages+'</p>'
+        + '<p class="dl-count" data-dl-count="waraqa34-article-'+String(p.n).padStart(2,"0")+'" aria-live="polite"></p></div>'
+        + '<div class="paper-actions">'
+        + '<button class="btn btn-green" type="button" data-pdf="'+p.pdf+'" data-filename="'+p.filename+'" data-mode="read">قراءة</button>'
+        + '<button class="btn btn-outline" type="button" data-pdf="'+p.pdf+'" data-filename="'+p.filename+'" data-mode="download" data-counter="waraqa34-article-'+String(p.n).padStart(2,"0")+'">تنزيل</button>'
+        + '</div></article>';
+    }).join("");
+    if(waraqaEmpty) waraqaEmpty.classList.toggle("show", shown === 0);
+    var wc = $("#waraqaCountText");
+    if(wc) wc.textContent = countLabel(waraqaPapers.length, "مقالة واحدة", "مقالتان", "مقالات", "مقالة")
+      + "، لكل صاحب مقالة نسخته الخاصة للقراءة والتنزيل.";
+    bindPdfButtons(waraqaList);
+    if(typeof loadDownloadCounts === "function") loadDownloadCounts();
+  }
+  if(waraqaSearch) waraqaSearch.addEventListener("input", renderWaraqa);
+
 
   /* ---------- PDF read/download (files stored base64 in repo) ---------- */
   var pdfCache = {};
@@ -215,6 +248,7 @@
   }
 
   renderPapers();
+  renderWaraqa();
   renderResources();
   loadDownloadCounts();
   loadVideoViews();
@@ -255,13 +289,19 @@
   SEARCH_INDEX = resources.map(function(r){
       return searchEntry("الموارد", r.title, r.kindLabel + " · " + r.meta,
         r.desc.replace("{papers}", countLabel(afliPapers.length,
-          "ورقة بحثية واحدة", "ورقتين بحثيتين", "أوراق بحثية", "ورقة بحثية")),
+          "ورقة بحثية واحدة", "ورقتين بحثيتين", "أوراق بحثية", "ورقة بحثية"))
+          .replace("{waraqa}", countLabel(waraqaPapers.length, "مقالة واحدة", "مقالتين", "مقالات", "مقالة")),
         r.id ? "resources.html#" + r.id : "resources.html?q=" + r.title);
     }).concat(afliPapers.map(function(paper){
       return searchEntry("الموارد", paper.title,
         "ورقة بحثية · " + paper.authors + " · مؤتمر اعلم 37",
         paper.title + " " + paper.authors + " ورقة بحثية مؤتمر اعلم 37 قراءة تنزيل",
         "resources.html#paper-" + String(paper.n).padStart(2, "0"));
+    })).concat(waraqaPapers.map(function(paper){
+      return searchEntry("الموارد", paper.title,
+        "مقالة علمية · " + paper.authors + " · الوراقة · مؤتمر اعلم 34",
+        paper.title + " " + paper.authors + " مقالة علمية الوراقة مؤتمر اعلم 34 قراءة تنزيل",
+        "resources.html#waraqa-article-" + String(paper.n).padStart(2, "0"));
     })).concat(SEARCH_INDEX.filter(function(it){ return it.s !== "الموارد"; }));
   SEARCH_INDEX.forEach(function(it){ if(!it._t){ it._t = normAr(it.t); it._x = normAr(it.t+" "+it.m+" "+it.x+" "+it.s); } });
   /* ---------- auto feed: homepage latest + search, from the cards themselves ----------
