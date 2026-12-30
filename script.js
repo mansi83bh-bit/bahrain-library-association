@@ -35,6 +35,7 @@
   var resources = [
     {kind:"study", kindLabel:"أعمال مؤتمر", id:"afli37", img:"assets/resources/afli37-cover.svg", title:"الحضور العلمي البحريني في مؤتمر اعلم 37", desc:"مجموعة الأوراق العلمية لأعضاء الجمعية البحرينية للمكتبات والمعلومات والأرشيف، المقدمة في المؤتمر السنوي السابع والثلاثين للاتحاد العربي للمكتبات والمعلومات «اعلم» بالرباط (30 نوفمبر – 2 ديسمبر 2026)، تحت عنوان «حوكمة المستقبل الرقمي لمؤسسات المعلومات والأرشيفات: التقنيات الذكية والتحولات الاستراتيجية». يضم العمل {papers}، وكل ورقة متاحة أيضًا.", meta:"PDF · 184 صفحة · 2026", pdf:"assets/resources/afli37/afli37-full.part1.b64,assets/resources/afli37/afli37-full.part2.b64,assets/resources/afli37/afli37-full.part3.b64,assets/resources/afli37/afli37-full.part4.b64,assets/resources/afli37/afli37-full.part5.b64", filename:"afli-37-bahrain-papers-2026.pdf", cta:"قراءة العمل كاملًا"},
     {kind:"study", kindLabel:"إصدار خاص", id:"waraqa34", img:"assets/resources/waraqa34-cover.svg", title:"الوراقة — إصدار خاص لمقالات مؤتمر اعلم 34", desc:"إصدار خاص لمقالات علمية بعد مشاركة وفد جمعية المكتبات والمعلومات البحرينية في المؤتمر الـ34 للاتحاد العربي للمكتبات والمعلومات «اعلم» بالرياض، تحت عنوان «المكتبات ومؤسسات المعلومات العربية ودورها في تعزيز الاقتصاد وريادة الأعمال». يضم الإصدار {waraqa}، وكل مقالة متاحة أيضًا بنسخة خاصة بصاحبها.", meta:"PDF · 17 صفحة", pdf:"assets/resources/waraqa34/waraqa34-full.pdf.b64", filename:"waraqa-afli-34.pdf", cta:"قراءة الإصدار كاملًا"},
+    {kind:"study", kindLabel:"كتاب", id:"al-murshid", img:"assets/resources/al-murshid-cover.svg", title:"المرشد في تدريس برنامج مهارات المكتبة والبحث", desc:"دليل استرشادي مبسط للعاملين في المكتبات المدرسية ومراكز مصادر التعلم، من إعداد الدكتور عباس حسن القصاب، صادر عن جمعية المكتبات والمعلومات البحرينية. يتناول التخطيط للدرس واستراتيجيات التدريس والوسائل التعليمية والتقويم وإدارة الصف، مع ملاحق وقائمة بالأهداف السلوكية ونموذج خطة تدريسية.", meta:"PDF · 114 صفحة · 2023", pdf:"assets/resources/al-murshid/al-murshid-book.pdf.b64", filename:"al-murshid-library-research-skills.pdf", cta:"قراءة الكتاب كاملًا"},
     {kind:"tool", kindLabel:"أداة عملية", title:"حاسبة كتر المؤلف", desc:"احسب رقم كتر للمؤلفين العرب وفق جدول جامعة بيروت الأمريكية، مع خطوات الحساب ونسخ فوري للنتيجة.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/cutter-author/", cta:"افتح الحاسبة"},
     {kind:"tool", kindLabel:"أداة عملية", title:"تنزيل شهادات حضور المحاضرات والورش", desc:"اكتب اسمك كما تريده أن يظهر على الشهادة، ونزّلها مباشرة بصيغة صورة أو PDF من هاتفك أو حاسوبك.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/certificate-download/?v=30", cta:"نزّل شهادتك"},
   ];
@@ -58,19 +59,21 @@
           .replace("{waraqa}", countLabel(waraqaPapers.length, "مقالة واحدة", "مقالتين", "مقالات", "مقالة"))+'</p>' + action + '</div></article>';
   }
   function renderResources(){
-    var featured = $("#featuredWork"), waraqaFeatured = $("#waraqaWork"), tools = $("#toolsGrid");
-    if(!featured && !waraqaFeatured && !tools) return;
-    var shown = 0, featuredHtml = "", waraqaHtml = "", toolsHtml = "";
+    var featured = $("#featuredWork"), waraqaFeatured = $("#waraqaWork"), bookFeatured = $("#bookWork"), tools = $("#toolsGrid");
+    if(!featured && !waraqaFeatured && !bookFeatured && !tools) return;
+    var shown = 0, featuredHtml = "", waraqaHtml = "", bookHtml = "", toolsHtml = "";
     resources.forEach(function(r, i){
       var matchText = !searchTerm || (r.title + " " + r.desc + " " + r.kindLabel).indexOf(searchTerm) !== -1;
       if(matchText) shown++;
       var card = resourceCard(r, i, matchText);
       if(r.id === "afli37") featuredHtml += card;
       else if(r.id === "waraqa34") waraqaHtml += card;
+      else if(r.id === "al-murshid") bookHtml += card;
       else if(r.kind === "tool") toolsHtml += card;
     });
     if(featured) featured.innerHTML = featuredHtml;
     if(waraqaFeatured) waraqaFeatured.innerHTML = waraqaHtml;
+    if(bookFeatured) bookFeatured.innerHTML = bookHtml;
     if(tools) tools.innerHTML = toolsHtml;
     if(resCount) resCount.textContent =
       countLabel(resources.length + afliPapers.length + waraqaPapers.length, "مورد واحد", "موردان", "موارد", "موردًا");
@@ -80,6 +83,7 @@
       "أداة واحدة", "أداتان", "أدوات", "أداة") + ")";
     if(featured) bindPdfButtons(featured);
     if(waraqaFeatured) bindPdfButtons(waraqaFeatured);
+    if(bookFeatured) bindPdfButtons(bookFeatured);
     if(tools) bindPdfButtons(tools);
   }
 
