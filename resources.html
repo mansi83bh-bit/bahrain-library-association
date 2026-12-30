@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=58" />
+<link rel="stylesheet" href="style.css?v=59" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -80,7 +80,21 @@
           <p style="margin:0;font-weight:600;color:var(--ink)">لا توجد مقالة مطابقة لبحثك.</p>
         </div>
       </div>
-      <div class="featured-work res-block" id="bookWork"></div>
+            <div class="featured-work res-block" id="bookWork"></div>
+      <div class="featured-work res-block" id="waraqa8Work"></div>
+      <div class="papers" id="waraqa8-papers">
+        <div class="papers-head reveal">
+          <div>
+            <h3>أوراق بحث مجلة الوراقة — العدد الثامن</h3>
+            <p id="waraqa8CountText" aria-live="polite"></p>
+          </div>
+          <input class="papers-search" id="waraqa8Search" type="search" placeholder="ابحث بعنوان الورقة أو اسم المؤلف…" aria-label="بحث في أوراق مجلة الوراقة" />
+        </div>
+        <div class="papers-list" id="waraqa8List"></div>
+        <div class="res-empty" id="waraqa8Empty">
+          <p style="margin:0;font-weight:600;color:var(--ink)">لا توجد ورقة مطابقة لبحثك.</p>
+        </div>
+      </div>
       <aside class="tools-side" aria-labelledby="toolsTitle">
         <h3 id="toolsTitle">أدوات وخدمات</h3>
         <p>أدوات مساعدة سريعة. <span id="toolsCount" aria-live="polite"></span></p>
@@ -170,6 +184,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=58"></script>
+<script src="script.js?v=59"></script>
 </body>
 </html>

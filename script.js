@@ -36,6 +36,7 @@
     {kind:"study", kindLabel:"أعمال مؤتمر", id:"afli37", img:"assets/resources/afli37-cover.svg", title:"الحضور العلمي البحريني في مؤتمر اعلم 37", desc:"مجموعة الأوراق العلمية لأعضاء الجمعية البحرينية للمكتبات والمعلومات والأرشيف، المقدمة في المؤتمر السنوي السابع والثلاثين للاتحاد العربي للمكتبات والمعلومات «اعلم» بالرباط (30 نوفمبر – 2 ديسمبر 2026)، تحت عنوان «حوكمة المستقبل الرقمي لمؤسسات المعلومات والأرشيفات: التقنيات الذكية والتحولات الاستراتيجية». يضم العمل {papers}، وكل ورقة متاحة أيضًا.", meta:"PDF · 184 صفحة · 2026", pdf:"assets/resources/afli37/afli37-full.part1.b64,assets/resources/afli37/afli37-full.part2.b64,assets/resources/afli37/afli37-full.part3.b64,assets/resources/afli37/afli37-full.part4.b64,assets/resources/afli37/afli37-full.part5.b64", filename:"afli-37-bahrain-papers-2026.pdf", cta:"قراءة العمل كاملًا"},
     {kind:"study", kindLabel:"إصدار خاص", id:"waraqa34", img:"assets/resources/waraqa34-cover.svg", title:"الوراقة — إصدار خاص لمقالات مؤتمر اعلم 34", desc:"إصدار خاص لمقالات علمية بعد مشاركة وفد جمعية المكتبات والمعلومات البحرينية في المؤتمر الـ34 للاتحاد العربي للمكتبات والمعلومات «اعلم» بالرياض، تحت عنوان «المكتبات ومؤسسات المعلومات العربية ودورها في تعزيز الاقتصاد وريادة الأعمال». يضم الإصدار {waraqa}، وكل مقالة متاحة أيضًا بنسخة خاصة بصاحبها.", meta:"PDF · 17 صفحة", pdf:"assets/resources/waraqa34/waraqa34-full.pdf.b64", filename:"waraqa-afli-34.pdf", cta:"قراءة الإصدار كاملًا"},
     {kind:"study", kindLabel:"كتاب", id:"al-murshid", img:"assets/resources/al-murshid-cover.svg", title:"المرشد في تدريس برنامج مهارات المكتبة والبحث", desc:"دليل استرشادي مبسط للعاملين في المكتبات المدرسية ومراكز مصادر التعلم، من إعداد الدكتور عباس حسن القصاب، صادر عن جمعية المكتبات والمعلومات البحرينية. يتناول التخطيط للدرس واستراتيجيات التدريس والوسائل التعليمية والتقويم وإدارة الصف، مع ملاحق وقائمة بالأهداف السلوكية ونموذج خطة تدريسية.", meta:"PDF · 114 صفحة · 2023", pdf:"assets/resources/al-murshid/al-murshid-book.pdf.b64", filename:"al-murshid-library-research-skills.pdf", cta:"قراءة الكتاب كاملًا"},
+    {kind:"study", kindLabel:"مجلة علمية محكمة", id:"waraqa8", img:"assets/resources/waraqa8-cover.svg", title:"مجلة الوراقة — العدد الثامن", desc:"مجلة علمية محكمة تصدرها جمعية المكتبات والمعلومات البحرينية، عدد خاص بالمؤتمر العلمي الافتراضي الثاني «الابتكار في المكتبات المدرسية». يضم العدد {waraqa8}، وكل ورقة متاحة أيضًا بنسخة خاصة بصاحبها.", meta:"PDF · 337 صفحة · فبراير 2023", pdf:"assets/resources/waraqa8/waraqa8-full.part1.b64,assets/resources/waraqa8/waraqa8-full.part2.b64,assets/resources/waraqa8/waraqa8-full.part3.b64,assets/resources/waraqa8/waraqa8-full.part4.b64,assets/resources/waraqa8/waraqa8-full.part5.b64,assets/resources/waraqa8/waraqa8-full.part6.b64,assets/resources/waraqa8/waraqa8-full.part7.b64,assets/resources/waraqa8/waraqa8-full.part8.b64,assets/resources/waraqa8/waraqa8-full.part9.b64,assets/resources/waraqa8/waraqa8-full.part10.b64", filename:"waraqa-issue-8-2023.pdf", cta:"قراءة المجلة كاملة"},
     {kind:"tool", kindLabel:"أداة عملية", title:"حاسبة كتر المؤلف", desc:"احسب رقم كتر للمؤلفين العرب وفق جدول جامعة بيروت الأمريكية، مع خطوات الحساب ونسخ فوري للنتيجة.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/cutter-author/", cta:"افتح الحاسبة"},
     {kind:"tool", kindLabel:"أداة عملية", title:"تنزيل شهادات حضور المحاضرات والورش", desc:"اكتب اسمك كما تريده أن يظهر على الشهادة، ونزّلها مباشرة بصيغة صورة أو PDF من هاتفك أو حاسوبك.", meta:"أداة تفاعلية", url:"https://mansi83bh-bit.github.io/certificate-download/?v=30", cta:"نزّل شهادتك"},
   ];
@@ -56,12 +57,12 @@
       + '<div class="res-body"><div class="top"><span class="kind kind-'+r.kind+'">'+r.kindLabel+'</span><span class="meta">'+r.meta+'</span></div>'
       + '<h3>'+r.title+'</h3><p>'+r.desc.replace("{papers}",
           countLabel(afliPapers.length, "ورقة بحثية واحدة", "ورقتين بحثيتين", "أوراق بحثية", "ورقة بحثية"))
-          .replace("{waraqa}", countLabel(waraqaPapers.length, "مقالة واحدة", "مقالتين", "مقالات", "مقالة"))+'</p>' + action + '</div></article>';
+          .replace("{waraqa}", countLabel(waraqaPapers.length, "مقالة واحدة", "مقالتين", "مقالات", "مقالة")).replace("{waraqa8}", countLabel(waraqa8Papers.length, "ورقة بحث واحدة", "ورقتي بحث", "أوراق بحث", "ورقة بحث"))+'</p>' + action + '</div></article>';
   }
   function renderResources(){
-    var featured = $("#featuredWork"), waraqaFeatured = $("#waraqaWork"), bookFeatured = $("#bookWork"), tools = $("#toolsGrid");
-    if(!featured && !waraqaFeatured && !bookFeatured && !tools) return;
-    var shown = 0, featuredHtml = "", waraqaHtml = "", bookHtml = "", toolsHtml = "";
+    var featured = $("#featuredWork"), waraqaFeatured = $("#waraqaWork"), bookFeatured = $("#bookWork"), waraqa8Featured = $("#waraqa8Work"), tools = $("#toolsGrid");
+    if(!featured && !waraqaFeatured && !bookFeatured && !waraqa8Featured && !tools) return;
+    var shown = 0, featuredHtml = "", waraqaHtml = "", bookHtml = "", waraqa8Html = "", toolsHtml = "";
     resources.forEach(function(r, i){
       var matchText = !searchTerm || (r.title + " " + r.desc + " " + r.kindLabel).indexOf(searchTerm) !== -1;
       if(matchText) shown++;
@@ -69,14 +70,16 @@
       if(r.id === "afli37") featuredHtml += card;
       else if(r.id === "waraqa34") waraqaHtml += card;
       else if(r.id === "al-murshid") bookHtml += card;
+      else if(r.id === "waraqa8") waraqa8Html += card;
       else if(r.kind === "tool") toolsHtml += card;
     });
     if(featured) featured.innerHTML = featuredHtml;
     if(waraqaFeatured) waraqaFeatured.innerHTML = waraqaHtml;
     if(bookFeatured) bookFeatured.innerHTML = bookHtml;
+    if(waraqa8Featured) waraqa8Featured.innerHTML = waraqa8Html;
     if(tools) tools.innerHTML = toolsHtml;
     if(resCount) resCount.textContent =
-      countLabel(resources.length + afliPapers.length + waraqaPapers.length, "مورد واحد", "موردان", "موارد", "موردًا");
+      countLabel(resources.length + afliPapers.length + waraqaPapers.length + waraqa8Papers.length, "مورد واحد", "موردان", "موارد", "موردًا");
     var toolsCount = $("#toolsCount");
     if(toolsCount) toolsCount.textContent = "(" + countLabel(
       resources.filter(function(r){ return r.kind === "tool"; }).length,
@@ -84,6 +87,7 @@
     if(featured) bindPdfButtons(featured);
     if(waraqaFeatured) bindPdfButtons(waraqaFeatured);
     if(bookFeatured) bindPdfButtons(bookFeatured);
+    if(waraqa8Featured) bindPdfButtons(waraqa8Featured);
     if(tools) bindPdfButtons(tools);
   }
 
@@ -144,6 +148,36 @@
     if(typeof loadDownloadCounts === "function") loadDownloadCounts();
   }
   if(waraqaSearch) waraqaSearch.addEventListener("input", renderWaraqa);
+
+
+  var waraqa8Papers = [{"n": 1, "title": "دور المعلمات في تفعيل التعلم الذاتي عند الطفل عبر استثمار ركن المكتبة: مرحلة الطفولة المبكرة أنموذج", "authors": "محمد بن ناصر إبراهيم الهلال، صالحه بنت عبده علي عسيري", "pages": "17–25", "pdf": "assets/resources/waraqa8/paper-01.pdf.b64", "filename": "waraqa-8-paper-01.pdf"}, {"n": 2, "title": "المشروع الابتكاري لمكتبة الدروس الافتراضية بمركز مصادر التعلم بمدرسة الميثاق الوطني الإعدادية للبنين", "authors": "علي سلمان عبد الوهاب", "pages": "27–43", "pdf": "assets/resources/waraqa8/paper-02.pdf.b64", "filename": "waraqa-8-paper-02.pdf"}, {"n": 3, "title": "المكتبات المدرسية الجزائرية في ظل التنظيم الإداري السائد – مساهمات وتحديات", "authors": "أ.د. يوب آمال", "pages": "44–57", "pdf": "assets/resources/waraqa8/paper-03.pdf.b64", "filename": "waraqa-8-paper-03.pdf"}, {"n": 4, "title": "دور وسائل التواصل الاجتماعي في تقديم خدمات مراكز مصادر التعلم في ظل جائحة كورونا (Covid-19) بالمرحلة الثانوية بمدارس التعليم الأهلي بمكة", "authors": "أ. ربى نواف بوقس", "pages": "59–101", "pdf": "assets/resources/waraqa8/paper-04.pdf.b64", "filename": "waraqa-8-paper-04.pdf"}, {"n": 5, "title": "تأثير تصميم المساحات في المكتبات المدرسية على تنمية الإبداع لدى الطلبة في المدارس الخاصة في البحرين", "authors": "أ. معصومة يوسف أحمد", "pages": "103–156", "pdf": "assets/resources/waraqa8/paper-05.part1.b64,assets/resources/waraqa8/paper-05.part2.b64", "filename": "waraqa-8-paper-05.pdf"}, {"n": 6, "title": "واقع الابتكار في حصص المكتبة بمدارس البحرين الحكومية للمرحلة الإعدادية للبنين أثناء أزمة كورونا", "authors": "عبدالله زهير", "pages": "157–168", "pdf": "assets/resources/waraqa8/paper-06.pdf.b64", "filename": "waraqa-8-paper-06.pdf"}, {"n": 7, "title": "حتمية تطوير المكتبات المدرسية في عصر الإنترنت والمعرفة: رؤية تربوية معاصرة", "authors": "د. حنان الصادق بيزان", "pages": "169–181", "pdf": "assets/resources/waraqa8/paper-07.pdf.b64", "filename": "waraqa-8-paper-07.pdf"}, {"n": 8, "title": "خطوة بخطوة نحو تحقيق الإبداع في المكتبات المدرسية: دراسة حالة على مكتبة مدرسة بني عدي الرسمية للغات بمحافظة أسيوط – مصر", "authors": "د. نجاح عبد الكريم أحمد عمر خاطر", "pages": "183–204", "pdf": "assets/resources/waraqa8/paper-08.pdf.b64", "filename": "waraqa-8-paper-08.pdf"}, {"n": 9, "title": "ابتكار طرق تنشيط المكتبات المدرسية خلال فترة الجائحة", "authors": "أسماء شرايبي", "pages": "205–233", "pdf": "assets/resources/waraqa8/paper-09.part1.b64,assets/resources/waraqa8/paper-09.part2.b64", "filename": "waraqa-8-paper-09.pdf"}, {"n": 10, "title": "قياس رأس المال المعرفي ودوره في دعم الابتكار بالمكتبات المدرسية في دولة الكويت: دراسة تطبيقية", "authors": "أ. فاطمة مسفر العجمي", "pages": "235–265", "pdf": "assets/resources/waraqa8/paper-10.pdf.b64", "filename": "waraqa-8-paper-10.pdf"}, {"n": 11, "title": "التلعيب في المكتبات المدرسية: تجارب وتطبيقات", "authors": "شهد عبدالله المطرفي", "pages": "267–289", "pdf": "assets/resources/waraqa8/paper-11.pdf.b64", "filename": "waraqa-8-paper-11.pdf"}, {"n": 12, "title": "توظيف خدمات بوابة عين الإلكترونية في تطوير المكتبات المدرسية السعودية (دراسة تحليلية تقييمية)", "authors": "هاني عبداللطيف الحاجي", "pages": "291–318", "pdf": "assets/resources/waraqa8/paper-12.pdf.b64", "filename": "waraqa-8-paper-12.pdf"}, {"n": 13, "title": "الإدارة والابتكار في المكتبات المدرسية: مكتبات مدارس الموهوبين نموذجًا", "authors": "انتصار حسين أبوبكر الصديق", "pages": "319–332", "pdf": "assets/resources/waraqa8/paper-13.pdf.b64", "filename": "waraqa-8-paper-13.pdf"}];
+  var waraqa8List = $("#waraqa8List"), waraqa8Search = $("#waraqa8Search"), waraqa8Empty = $("#waraqa8Empty");
+  function renderWaraqa8(){
+    if(!waraqa8List) return;
+    var q = waraqa8Search ? waraqa8Search.value.trim() : "";
+    var shown = 0;
+    waraqa8List.innerHTML = waraqa8Papers.map(function(p){
+      var match = !q || (p.title + " " + p.authors).indexOf(q) !== -1;
+      if(match) shown++;
+      var initials = p.authors.replace(/^(أ\.د\.|د\.|أ\.)\s*/,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join("");
+      return '<article class="paper'+(match ? "" : " hide")+'" id="waraqa8-paper-'+String(p.n).padStart(2,"0")+'">'
+        + '<span class="paper-num" aria-hidden="true">'+initials+'</span>'
+        + '<div class="paper-main"><p class="paper-authors">'+p.authors+'</p><h3>'+p.title+'</h3>'
+        + '<p class="paper-meta">ورقة بحث · مجلة الوراقة · العدد الثامن · صفحات المجلة '+p.pages+'</p>'
+        + '<p class="dl-count" data-dl-count="waraqa8-paper-'+String(p.n).padStart(2,"0")+'" aria-live="polite"></p></div>'
+        + '<div class="paper-actions">'
+        + '<button class="btn btn-green" type="button" data-pdf="'+p.pdf+'" data-filename="'+p.filename+'" data-mode="read">قراءة</button>'
+        + '<button class="btn btn-outline" type="button" data-pdf="'+p.pdf+'" data-filename="'+p.filename+'" data-mode="download" data-counter="waraqa8-paper-'+String(p.n).padStart(2,"0")+'">تنزيل</button>'
+        + '</div></article>';
+    }).join("");
+    if(waraqa8Empty) waraqa8Empty.classList.toggle("show", shown === 0);
+    var wc = $("#waraqa8CountText");
+    if(wc) wc.textContent = countLabel(waraqa8Papers.length, "ورقة بحث واحدة", "ورقتا بحث", "أوراق بحث", "ورقة بحث")
+      + "، لكل صاحب ورقة نسخته الخاصة للقراءة والتنزيل.";
+    bindPdfButtons(waraqa8List);
+    if(typeof loadDownloadCounts === "function") loadDownloadCounts();
+  }
+  if(waraqa8Search) waraqa8Search.addEventListener("input", renderWaraqa8);
 
 
   /* ---------- PDF read/download (files stored base64 in repo) ---------- */
@@ -252,7 +286,7 @@
   }
 
   renderPapers();
-  renderWaraqa();
+  renderWaraqa(); renderWaraqa8();
   renderResources();
   loadDownloadCounts();
   loadVideoViews();
@@ -294,7 +328,7 @@
       return searchEntry("الموارد", r.title, r.kindLabel + " · " + r.meta,
         r.desc.replace("{papers}", countLabel(afliPapers.length,
           "ورقة بحثية واحدة", "ورقتين بحثيتين", "أوراق بحثية", "ورقة بحثية"))
-          .replace("{waraqa}", countLabel(waraqaPapers.length, "مقالة واحدة", "مقالتين", "مقالات", "مقالة")),
+          .replace("{waraqa}", countLabel(waraqaPapers.length, "مقالة واحدة", "مقالتين", "مقالات", "مقالة")).replace("{waraqa8}", countLabel(waraqa8Papers.length, "ورقة بحث واحدة", "ورقتي بحث", "أوراق بحث", "ورقة بحث")),
         r.id ? "resources.html#" + r.id : "resources.html?q=" + r.title);
     }).concat(afliPapers.map(function(paper){
       return searchEntry("الموارد", paper.title,
@@ -306,6 +340,11 @@
         "مقالة علمية · " + paper.authors + " · الوراقة · مؤتمر اعلم 34",
         paper.title + " " + paper.authors + " مقالة علمية الوراقة مؤتمر اعلم 34 قراءة تنزيل",
         "resources.html#waraqa-article-" + String(paper.n).padStart(2, "0"));
+    })).concat(waraqa8Papers.map(function(paper){
+      return searchEntry("الموارد", paper.title,
+        "ورقة بحث · " + paper.authors + " · مجلة الوراقة · العدد الثامن",
+        paper.title + " " + paper.authors + " ورقة بحث مجلة الوراقة العدد الثامن قراءة تنزيل",
+        "resources.html#waraqa8-paper-" + String(paper.n).padStart(2, "0"));
     })).concat(SEARCH_INDEX.filter(function(it){ return it.s !== "الموارد"; }));
   SEARCH_INDEX.forEach(function(it){ if(!it._t){ it._t = normAr(it.t); it._x = normAr(it.t+" "+it.m+" "+it.x+" "+it.s); } });
   /* ---------- auto feed: homepage latest + search, from the cards themselves ----------
@@ -350,9 +389,15 @@
   function renderLatest(cards){
     var list = $(".mix-list");
     if(!list) return;
+    var seen = {};
     var top = cards.slice().sort(function(a, b){
       if(a.iso !== b.iso) return a.iso < b.iso ? 1 : -1;
+      if(a.title === b.title && a.section !== b.section) return a.section === "أخبار الجمعية" ? -1 : 1;
       return a.order - b.order;
+    }).filter(function(c){
+      var key = c.iso + "|" + c.title;
+      if(seen[key]) return false;
+      seen[key] = true; return true;
     }).slice(0, 5);
     list.innerHTML = top.map(function(c){
       var badge = c.upcoming ? "mix-badge-upcoming"
