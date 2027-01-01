@@ -905,3 +905,7 @@ nav.main{order:2;margin-inline-start:0}
 .founding-article h4{margin:0 0 4px;font-family:var(--font-head);color:var(--green-dark)}
 .founding-article p{margin:0;color:var(--ink)}
 .founding-sign{margin:16px 0 0;font-weight:700}
+.doc-meta{font-weight:700}
+.doc-page{margin:18px 0 0}
+.doc-page img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+.doc-page figcaption{color:var(--muted);font-size:.92rem;margin-top:8px;text-align:center}
