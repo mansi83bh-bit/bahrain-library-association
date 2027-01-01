@@ -864,7 +864,7 @@ nav.main{order:2;margin-inline-start:0}
 .presidents-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 .president-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
 .president-card::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--green),var(--amber))}
-.president-card .person-ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--amber) 20%,var(--surface));color:var(--green-dark);margin-bottom:12px}
+.president-photo{width:104px;height:104px;object-fit:cover;border-radius:16px;border:2px solid color-mix(in srgb,var(--amber) 65%,transparent);margin-bottom:12px;display:block}
 .president-card h3{margin:0 0 4px;font-size:1.12rem}
 .president-card p{color:var(--muted);line-height:1.85}
 .president-card .years{font-family:var(--font-head);font-weight:800;color:var(--green-dark)}
