@@ -873,6 +873,9 @@ nav.main{order:2;margin-inline-start:0}
 .board-archive summary{cursor:pointer;font-family:var(--font-head);font-weight:800;padding:14px 0;line-height:1.8}
 .board-archive summary::marker{color:var(--green)}
 .board-archive details p{color:var(--muted);line-height:2;padding-bottom:16px}
+.board-group{margin:4px 0 18px;text-align:center}
+.board-group img{max-width:min(640px,100%);height:auto;border-radius:14px;border:2px solid color-mix(in srgb,var(--amber) 65%,transparent)}
+.board-group figcaption{color:var(--muted);font-size:.92rem;line-height:1.8;margin-top:8px}
 @media(max-width:900px){.presidents-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.presidents-grid{grid-template-columns:1fr}.history-timeline li{padding-inline-end:0}}
 
