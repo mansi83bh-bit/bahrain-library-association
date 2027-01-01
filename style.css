@@ -849,3 +849,29 @@ nav.main{order:2;margin-inline-start:0}
 .board-featured h3{font-size:1.38rem}
 .board-featured .board-role{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 16px}
 @media(max-width:640px){.board-card{gap:16px;padding:18px}.board-photo{width:96px;height:96px}.board-featured .board-photo{width:106px;height:106px}.board-card h3{font-size:1.08rem}.board-featured h3{font-size:1.16rem}.board-card .board-role{font-size:.98rem}}
+
+/* ===== Association history (board page) ===== */
+.history-note{color:var(--muted);line-height:1.9;max-width:62em}
+.history-timeline{list-style:none;margin:34px 0 0;padding:0;position:relative}
+.history-timeline::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:11px;width:3px;border-radius:3px;background:linear-gradient(var(--green),var(--amber))}
+.history-timeline li{position:relative;padding:0 42px 26px 0}
+.history-timeline li::before{content:"";position:absolute;top:8px;inset-inline-start:4px;width:17px;height:17px;border-radius:50%;background:var(--surface);border:4px solid var(--green)}
+.history-timeline time{display:inline-block;font-family:var(--font-head);font-weight:800;color:var(--green-dark);background:color-mix(in srgb,var(--amber) 22%,var(--surface));border-radius:999px;padding:2px 14px;margin-bottom:6px}
+.history-timeline h3{margin:0 0 4px;font-size:1.12rem}
+.history-timeline p{color:var(--muted);line-height:1.9;max-width:64em}
+.founder-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;list-style:none}
+.founder-list li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700}
+.presidents-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.president-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.president-card::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--green),var(--amber))}
+.president-card .person-ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--amber) 20%,var(--surface));color:var(--green-dark);margin-bottom:12px}
+.president-card h3{margin:0 0 4px;font-size:1.12rem}
+.president-card p{color:var(--muted);line-height:1.85}
+.president-card .years{font-family:var(--font-head);font-weight:800;color:var(--green-dark)}
+.board-archive{display:grid;gap:12px;margin-top:8px}
+.board-archive details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
+.board-archive summary{cursor:pointer;font-family:var(--font-head);font-weight:800;padding:14px 0;line-height:1.8}
+.board-archive summary::marker{color:var(--green)}
+.board-archive details p{color:var(--muted);line-height:2;padding-bottom:16px}
+@media(max-width:900px){.presidents-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.presidents-grid{grid-template-columns:1fr}.history-timeline li{padding-inline-end:0}}
