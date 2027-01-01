@@ -895,3 +895,13 @@ nav.main{order:2;margin-inline-start:0}
   .board-tab{flex:0 0 auto;text-align:center;border-inline-start:1px solid var(--line);border-bottom:4px solid transparent;padding:11px 18px;white-space:nowrap}
   .board-tab.active{border-bottom-color:var(--amber)}
 }
+/* Founding document panel */
+.founding-doc{display:grid;gap:18px;margin-top:8px}
+.founding-card{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--amber);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow-sm)}
+.founding-card h3{margin:0 0 12px;font-size:1.18rem}
+.founding-card p,.founding-card li{color:var(--muted);line-height:2}
+.founding-card ul,.founding-goals{margin:0;padding-inline-start:22px}
+.founding-article{background:var(--surface-2);border-radius:12px;padding:14px 18px;margin-top:12px}
+.founding-article h4{margin:0 0 4px;font-family:var(--font-head);color:var(--green-dark)}
+.founding-article p{margin:0;color:var(--ink)}
+.founding-sign{margin:16px 0 0;font-weight:700}
