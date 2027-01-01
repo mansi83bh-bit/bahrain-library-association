@@ -836,7 +836,16 @@ nav.main{order:2;margin-inline-start:0}
 @media (max-width:640px){.paper-actions{flex-direction:row;width:100%}}
 
 /* مجلس الإدارة */
-.board-card{align-items:center}
-.board-initials{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1rem;border-radius:50%!important;width:56px!important;height:56px!important}
-.board-featured{border-color:var(--amber);box-shadow:0 10px 30px color-mix(in srgb,var(--amber) 22%,transparent)}
-.board-featured .board-initials{background:var(--orange);color:#fff}
+.board-grid{gap:18px}
+.board-card{position:relative;flex-direction:row;align-items:center;gap:20px;padding:22px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.board-card::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--green),var(--amber))}
+.board-photo{flex-shrink:0;width:128px;height:128px;object-fit:cover;border-radius:16px;border:2px solid color-mix(in srgb,var(--amber) 65%,transparent)}
+.board-text{min-width:0}
+.board-card h3{margin:0;font-size:1.24rem;font-weight:800;line-height:1.7}
+.board-rule{display:block;width:46px;height:3px;border-radius:99px;background:var(--amber);margin:8px 0 10px}
+.board-card .board-role{margin:0;color:var(--green-dark);font-weight:800;font-size:1.02rem;line-height:1.8}
+.board-featured{border-color:var(--amber);background:linear-gradient(135deg,color-mix(in srgb,var(--amber) 14%,var(--surface)),var(--surface) 62%);box-shadow:0 14px 34px color-mix(in srgb,var(--amber) 26%,transparent)}
+.board-featured .board-photo{width:148px;height:148px;border-color:var(--amber)}
+.board-featured h3{font-size:1.38rem}
+.board-featured .board-role{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:2px 16px}
+@media(max-width:640px){.board-card{gap:16px;padding:18px}.board-photo{width:96px;height:96px}.board-featured .board-photo{width:106px;height:106px}.board-card h3{font-size:1.08rem}.board-featured h3{font-size:1.16rem}.board-card .board-role{font-size:.98rem}}
