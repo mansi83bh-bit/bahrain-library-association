@@ -95,6 +95,27 @@
     if(tools) bindPdfButtons(tools);
   }
 
+
+  /* أيقونة فرد (رجل/امرأة) بدل أحرف الاسم في بطاقات المقالات */
+  var femaleNames = {"فجر":1,"معصومة":1,"ليلى":1,"زهراء":1,"آسيا":1,"إيمان":1,"حنان":1,"آمال":1,"ربى":1,"نجاح":1,"أسماء":1,"فاطمة":1,"شهد":1,"انتصار":1,"صالحه":1,"صالحة":1};
+  function personSvg(female, x){
+    if(female) return '<g transform="translate('+x+',0)"><path d="M12 2.6c3.4 0 5.6 2.6 5.6 6.2 0 2.2-.7 4.2-1.8 5.6 1.9.7 3.4 2.2 3.8 4.6l.3 2H4.1l.3-2c.4-2.4 1.9-3.9 3.8-4.6C7.1 13 6.4 11 6.4 8.8c0-3.6 2.2-6.2 5.6-6.2Z"/><ellipse cx="12" cy="8.8" rx="2.7" ry="3.3" fill="#C8102E"/></g>';
+    return '<g transform="translate('+x+',0)"><circle cx="12" cy="7.6" r="3.6"/><path d="M4.6 21c.5-3.6 3.6-5.6 7.4-5.6s6.9 2 7.4 5.6Z"/></g>';
+  }
+  function authorIcon(authors){
+    var names = authors.split(/[،,]/).map(function(a){
+      return a.replace(/^\s*(أ\.د\.|د\.|أ\.)\s*/,"").trim().split(/\s+/)[0];
+    }).filter(Boolean);
+    var genders = names.map(function(n){ return !!femaleNames[n]; });
+    var inner;
+    if(genders.length > 1 && genders[0] !== genders[1]){
+      inner = personSvg(genders[0], -4.5) + personSvg(genders[1], 4.5);
+    } else {
+      inner = personSvg(genders[0], 0);
+    }
+    return '<span class="paper-num" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + inner + '</svg></span>';
+  }
+
   /* ---------- AFLI 37 papers (each paper read/download) ---------- */
   var afliPapers = [{"n": 1, "title": "استشراف المستقبل والتوجهات الاستراتيجية للمكتبات العامة البحرينية في ظل تطور تطبيقات الذكاء الاصطناعي", "authors": "أ. حسين محمد إبراهيم الفردان، د. أحمد عطية الموالي", "pages": 16, "pdf": "assets/resources/afli37/paper-01.pdf.b64", "filename": "afli-37-paper-01.pdf"}, {"n": 2, "title": "حوكمة البيانات في المكتبات الرقمية: دراسة حالة مشروع المستودع المؤسسي في دارة محمد جابر الأنصاري", "authors": "علي حسن معيوف", "pages": 16, "pdf": "assets/resources/afli37/paper-02.pdf.b64", "filename": "afli-37-paper-02.pdf"}, {"n": 3, "title": "استراتيجيات المكتبات الأكاديمية في حماية الملكية الفكرية في ظل ثورة الذكاء الاصطناعي: مملكة البحرين نموذجًا", "authors": "فجر يوسف البوسميط", "pages": 12, "pdf": "assets/resources/afli37/paper-03.pdf.b64", "filename": "afli-37-paper-03.pdf"}, {"n": 4, "title": "التحديات الأخلاقية للذكاء الاصطناعي التوليدي، وأثره في النتاج الفكري البحريني: دراسة لوجهة نظر إدارة مركز محمد جابر الأنصاري", "authors": "معصومة يوسف أحمد", "pages": 16, "pdf": "assets/resources/afli37/paper-04.pdf.b64", "filename": "afli-37-paper-04.pdf"}, {"n": 5, "title": "نحو تكامل مؤسسات المعلومات الوطنية والحوكمة الرقمية المدعومة بالذكاء الاصطناعي في مملكة البحرين", "authors": "أ. حسين أحمد السماك", "pages": 22, "pdf": "assets/resources/afli37/paper-05.pdf.b64", "filename": "afli-37-paper-05.pdf"}, {"n": 6, "title": "أثر توظيف أدوات الذكاء الاصطناعي على استخدام قواعد البيانات الإلكترونية لدى طلبة الجامعة الخليجية: قاعدة بيانات المنهل أنموذجًا", "authors": "يوسف أحمد حسن الشيخ", "pages": 10, "pdf": "assets/resources/afli37/paper-06.pdf.b64", "filename": "afli-37-paper-06.pdf"}, {"n": 7, "title": "إدارة التغيير وبناء الجدارات المهنية: نموذج مكتبة نادي الخريجين للتحول المؤسسي", "authors": "أ. ليلى عيسى المشيمع", "pages": 16, "pdf": "assets/resources/afli37/paper-07.pdf.b64", "filename": "afli-37-paper-07.pdf"}, {"n": 8, "title": "استراتيجيات الحفظ الرقمي في المكتبات: تبني المعايير الدولية والمنهجيات المبتكرة لضمان استدامة التراث الرقمي: مكتبة بابكو نموذجًا", "authors": "حمزة عيد بسيرة", "pages": 14, "pdf": "assets/resources/afli37/paper-08.pdf.b64", "filename": "afli-37-paper-08.pdf"}, {"n": 9, "title": "استشراف مستقبل حماية البيانات والخصوصية وحوكمتها في المكتبات بمملكة البحرين حتى عام 2031م", "authors": "حسين علي حسن", "pages": 12, "pdf": "assets/resources/afli37/paper-09.pdf.b64", "filename": "afli-37-paper-09.pdf"}, {"n": 10, "title": "تحليل فاعلية البرامج التدريبية في تأهيل اختصاصيي المعلومات والأرشيفيين: دراسة تطبيقية في جمعية المكتبات والمعلومات البحرينية", "authors": "محمد جاسم الموالني", "pages": 16, "pdf": "assets/resources/afli37/paper-10.pdf.b64", "filename": "afli-37-paper-10.pdf"}, {"n": 11, "title": "توظيف تقنيات الذكاء الاصطناعي في مكتبة الجامعة الأمريكية بالبحرين: نحو تعزيز التعلم والبحث مع مراعاة البعد الأخلاقي", "authors": "باسم سعيد عبدالله", "pages": 14, "pdf": "assets/resources/afli37/paper-11.pdf.b64", "filename": "afli-37-paper-11.pdf"}];
   var waraqaPapers = [{"n": 1, "title": "الثقافة والاستثمار بين الهواجس والأمنيات: المكتبات أنموذجًا", "authors": "د. عباس حسن القصاب", "pages": "2–3", "pdf": "assets/resources/waraqa34/article-01.pdf.b64", "filename": "waraqa-34-article-01.pdf"}, {"n": 2, "title": "دور التحول الرقمي في زمن الاقتصاد البنفسجي وأثره في الحفاظ على التراث والإنتاج الفكري في المكتبات الوطنية", "authors": "أ. حسين أحمد السماك", "pages": "3–6", "pdf": "assets/resources/waraqa34/article-02.pdf.b64", "filename": "waraqa-34-article-02.pdf"}, {"n": 3, "title": "أثر السياسات التسويقية في تعزيز الخطط الاستثمارية في المكتبات الأكاديمية", "authors": "أ. زهراء الفردان", "pages": "6–8", "pdf": "assets/resources/waraqa34/article-03.pdf.b64", "filename": "waraqa-34-article-03.pdf"}, {"n": 4, "title": "الاقتصاد الإبداعي (المكتبات نموذجًا)", "authors": "أ. حمزة عيد أحمد بسيرة", "pages": "8–9", "pdf": "assets/resources/waraqa34/article-04.pdf.b64", "filename": "waraqa-34-article-04.pdf"}, {"n": 5, "title": "أثر توظيف الذكاء الاصطناعي في المكتبات", "authors": "أ. آسيا موسى جعفر الحياكي", "pages": "10–11", "pdf": "assets/resources/waraqa34/article-05.pdf.b64", "filename": "waraqa-34-article-05.pdf"}, {"n": 6, "title": "دور مراكز مصادر التعلم في دعم نمو الاقتصاد البنفسجي في مدارس البحرين", "authors": "أ. علي حسن معيوف", "pages": "11–13", "pdf": "assets/resources/waraqa34/article-06.pdf.b64", "filename": "waraqa-34-article-06.pdf"}, {"n": 7, "title": "دور المكتبة الخضراء وأثرها في التنمية المستدامة", "authors": "أ. إيمان آل طوق، أ. حنان العكراوي", "pages": "13–15", "pdf": "assets/resources/waraqa34/article-07.pdf.b64", "filename": "waraqa-34-article-07.pdf"}, {"n": 8, "title": "دور مؤسسات المعلومات في مملكة البحرين نحو تعزيز الاقتصاد البنفسجي في ظل رؤية 2030", "authors": "أ. ليلى عيسى أحمد", "pages": "15–17", "pdf": "assets/resources/waraqa34/article-08.pdf.b64", "filename": "waraqa-34-article-08.pdf"}];
@@ -107,7 +128,7 @@
       var match = !q || (p.title + " " + p.authors).indexOf(q) !== -1;
       if(match) shown++;
       return '<article class="paper'+(match ? "" : " hide")+'" id="paper-'+String(p.n).padStart(2,"0")+'">'
-        + '<span class="paper-num" aria-hidden="true">'+p.authors.replace(/^(د\.|أ\.)\s*/,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join("")+'</span>'
+        + authorIcon(p.authors)
         + '<div class="paper-main"><p class="paper-authors">'+p.authors+'</p><h3>'+p.title+'</h3>'
         + '<p class="paper-meta">ورقة بحثية · '+p.pages+' صفحة · مؤتمر اعلم 37 · 2026</p>'
         + '<p class="dl-count" data-dl-count="afli37-paper-'+String(p.n).padStart(2,"0")+'" aria-live="polite"></p></div>'
@@ -133,9 +154,8 @@
     waraqaList.innerHTML = waraqaPapers.map(function(p){
       var match = !q || (p.title + " " + p.authors).indexOf(q) !== -1;
       if(match) shown++;
-      var initials = p.authors.replace(/^(د\.|أ\.)\s*/,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join("");
       return '<article class="paper'+(match ? "" : " hide")+'" id="waraqa-article-'+String(p.n).padStart(2,"0")+'">'
-        + '<span class="paper-num" aria-hidden="true">'+initials+'</span>'
+        + authorIcon(p.authors)
         + '<div class="paper-main"><p class="paper-authors">'+p.authors+'</p><h3>'+p.title+'</h3>'
         + '<p class="paper-meta">مقالة علمية · الوراقة · مؤتمر اعلم 34 · صفحات الإصدار '+p.pages+'</p>'
         + '<p class="dl-count" data-dl-count="waraqa34-article-'+String(p.n).padStart(2,"0")+'" aria-live="polite"></p></div>'
@@ -163,9 +183,8 @@
     waraqa8List.innerHTML = waraqa8Papers.map(function(p){
       var match = !q || (p.title + " " + p.authors).indexOf(q) !== -1;
       if(match) shown++;
-      var initials = p.authors.replace(/^(أ\.د\.|د\.|أ\.)\s*/,"").split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join("");
       return '<article class="paper'+(match ? "" : " hide")+'" id="waraqa8-paper-'+String(p.n).padStart(2,"0")+'">'
-        + '<span class="paper-num" aria-hidden="true">'+initials+'</span>'
+        + authorIcon(p.authors)
         + '<div class="paper-main"><p class="paper-authors">'+p.authors+'</p><h3>'+p.title+'</h3>'
         + '<p class="paper-meta">ورقة بحث · مجلة الوراقة · العدد الثامن · صفحات المجلة '+p.pages+'</p>'
         + '<p class="dl-count" data-dl-count="waraqa8-paper-'+String(p.n).padStart(2,"0")+'" aria-live="polite"></p></div>'
