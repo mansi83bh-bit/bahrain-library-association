@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=69" />
+<link rel="stylesheet" href="style.css?v=70" />
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
@@ -43,9 +43,17 @@
 
 
 <main id="main">
-  <section aria-labelledby="boardTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
+  <section class="board-page" aria-label="مجلس الإدارة">
+    <div class="wrap board-layout">
+      <nav class="board-tabs" role="tablist" aria-label="أقسام مجلس الإدارة">
+<button class="board-tab active" type="button" role="tab" id="tab-current" aria-controls="panel-current" aria-selected="true" data-board-tab="current">مجلس الإدارة الحالي</button>
+<button class="board-tab" type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" data-board-tab="history">تاريخ التأسيس</button>
+<button class="board-tab" type="button" role="tab" id="tab-presidents" aria-controls="panel-presidents" aria-selected="false" data-board-tab="presidents">رؤساء مجالس الإدارة</button>
+<button class="board-tab" type="button" role="tab" id="tab-archive" aria-controls="panel-archive" aria-selected="false" data-board-tab="archive">الإدارات السابقة</button>
+      </nav>
+      <div class="board-panels">
+<div class="board-panel active" id="panel-current" role="tabpanel" aria-labelledby="tab-current" data-board-panel="current">
+<div class="sec-head reveal">
         <div>
           <p class="sec-kicker">مجلس الإدارة</p>
           <h2 id="boardTitle">مجلس إدارة الجمعية</h2>
@@ -66,12 +74,7 @@
           <img class="board-photo" src="assets/board/alali.svg" alt="صورة أ. زينب عباس العالي" width="720" height="720" loading="lazy" /><div class="board-text"><h3>أ. زينب عباس العالي</h3><span class="board-rule" aria-hidden="true"></span><p class="board-role">الأمين المالي</p></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="committeesTitle" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
+<div class="board-sub"><div class="sec-head reveal">
         <div>
           <p class="sec-kicker">اللجان</p>
           <h2 id="committeesTitle">رؤساء اللجان</h2>
@@ -93,13 +96,10 @@
         <article class="perk reveal board-card">
           <img class="board-photo" src="assets/board/iman.svg" alt="صورة أ. إيمان إبراهيم عبد القادر" width="720" height="720" loading="lazy" /><div class="board-text"><h3>أ. إيمان إبراهيم عبد القادر</h3><span class="board-rule" aria-hidden="true"></span><p class="board-role">رئيسة لجنة شؤون العضوية</p></div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="historyTitle" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
+      </div></div>
+</div>
+<div class="board-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" data-board-panel="history" hidden>
+<div class="sec-head reveal">
         <div>
           <p class="sec-kicker">تاريخ الجمعية</p>
           <h2 id="historyTitle">من فكرة إلى عمل منجز</h2>
@@ -153,12 +153,9 @@
         </li>
       </ol>
       <p class="history-note" style="margin-top:10px">من أهداف الجمعية منذ نظامها الأساسي الأول: تعزيز الاهتمام والوعي بأهمية المكتبات والمعلومات، وتشجيع تأسيس المكتبات ومراكز المعلومات وتطوير خدماتها، وتنمية مهارات العاملين فيها، وتشجيع التعاون بينها، ودعم إعداد الببليوغرافيات والدراسات وتوثيق النتاجات الفكرية المحلية. ويتكون مجلس الإدارة من تسعة أعضاء تنتخبهم الجمعية العمومية بالاقتراع السري المباشر لمدة سنتين.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="presidentsTitle" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
+</div>
+<div class="board-panel" id="panel-presidents" role="tabpanel" aria-labelledby="tab-presidents" data-board-panel="presidents" hidden>
+<div class="sec-head reveal">
         <div>
           <p class="sec-kicker">رؤساء الجمعية</p>
           <h2 id="presidentsTitle">رؤساء مجالس الإدارة عبر الدورات</h2>
@@ -176,12 +173,9 @@
         <article class="president-card"><img class="president-photo" src="assets/board/alqassab.svg" alt="صورة د. عباس حسن القصاب" width="600" height="600" loading="lazy" /><h3>د. عباس حسن القصاب</h3><p class="years">الدورة 15 · 2023–2024م</p><p>رئيس الجمعية في دورتها الخامسة عشرة، ودورة الاحتفال بثلاثين عامًا على التأسيس.</p></article>
         <article class="president-card"><img class="president-photo" src="assets/board/alsammak.svg" alt="صورة أ. حسين أحمد السماك" width="600" height="600" loading="lazy" /><h3>أ. حسين أحمد السماك</h3><p class="years">الدورة 16 · 2025–2026م</p><p>الرئيس الحالي، تولى رئاسة مجلس الإدارة في 14 يناير 2025م.</p></article>
       </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="archiveTitle" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
+</div>
+<div class="board-panel" id="panel-archive" role="tabpanel" aria-labelledby="tab-archive" data-board-panel="archive" hidden>
+<div class="sec-head reveal">
         <div>
           <p class="sec-kicker">أرشيف المجالس</p>
           <h2 id="archiveTitle">تشكيلات مجالس الإدارة السابقة</h2>
@@ -202,6 +196,8 @@
         <details><summary>الدورة الثالثة عشرة · 2019–2020م — برئاسة أ. علي حسين آل مبارك</summary><p>علي حسن معيوف نائبًا للرئيس، زينب معتوق العويناتي أمينًا للسر، حسين أحمد السماك أمينًا ماليًا، هاشم السيد حسن الموسوي رئيسًا للجنة الثقافية، لبابة السيد سلمان شبر رئيسًا للجنة التدريب والتطوير، عقيل خليل المقهوي رئيسًا للجنة العلاقات العامة والإعلام، بلقيس عبدالله حبيل رئيسًا للجنة الاجتماعية، سيد حمزة مجيد مهدي رئيسًا للجنة العضوية.</p></details>
         <details><summary>الدورة الرابعة عشرة · 2021–2022م — برئاسة أ. علي حسين آل مبارك</summary><p>د. عباس القصاب نائبًا للرئيس، زهراء الفردان أمينًا للسر، حسين السماك أمينًا ماليًا، سالم رجب رئيسًا للجنة الثقافية، السيد حمزة مجيد رئيسًا للجنة التدريب والتطوير، معصومة يوسف رئيسًا للجنة الإعلامية، عقيل المقهوي رئيسًا للجنة الاجتماعية، أمينة الذوادي رئيسًا للجنة العضوية، وشارك العضو حسين علي في تقنية المعلومات بالجمعية.</p></details>
         <details><summary>الدورة الخامسة عشرة · 2023–2024م — برئاسة د. عباس حسن القصاب</summary><p>يذكر الكتاب من مناصب هذه الدورة: حسين أحمد السماك نائبًا للرئيس، زينب العالي أمينًا ماليًا، وحسن المدهون رئيسًا للجنة العلاقات العامة والإعلام، دون إيراد التشكيل الكامل للمجلس.</p></details>
+      </div>
+</div>
       </div>
     </div>
   </section>
@@ -287,6 +283,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=69"></script>
+<script src="script.js?v=70"></script>
 </body>
 </html>

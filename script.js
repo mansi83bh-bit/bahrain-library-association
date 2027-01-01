@@ -867,3 +867,29 @@
   }
 
 })();
+
+/* Board page internal sections */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll("[data-board-tab]"));
+  if(!tabs.length) return;
+  var panels=[].slice.call(document.querySelectorAll("[data-board-panel]"));
+  function show(key,focus){
+    tabs.forEach(function(t){
+      var on=t.getAttribute("data-board-tab")===key;
+      t.classList.toggle("active",on);
+      t.setAttribute("aria-selected",on?"true":"false");
+      if(on&&focus) t.focus();
+    });
+    panels.forEach(function(p){
+      var on=p.getAttribute("data-board-panel")===key;
+      p.classList.toggle("active",on);
+      if(on){p.removeAttribute("hidden");}else{p.setAttribute("hidden","");}
+    });
+    if(history.replaceState) history.replaceState(null,"","#"+key);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){show(t.getAttribute("data-board-tab"),false);});
+  });
+  var start=(location.hash||"").replace("#","");
+  if(tabs.some(function(t){return t.getAttribute("data-board-tab")===start;})) show(start,false);
+})();
