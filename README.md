@@ -6,7 +6,8 @@ https://mansi83bh-bit.github.io/bahrain-library-association/
 الصفحات: `index.html` (الصفحة الرئيسية)، `news.html` (أخبار الجمعية)،
 `events.html` (الفعاليات والورش)، `recordings.html` (مكتبة التسجيلات)،
 `resources.html` (الموارد)، `membership.html` (العضوية)،
-`about.html` (عن الجمعية)، `contact.html` (تواصل معنا).
+`about.html` (عن الجمعية)، `board.html` (مجلس الإدارة)،
+`contact.html` (تواصل معنا).
 التنسيق في `style.css` والسلوك في `script.js`.
 
 ## إضافة خبر أو فعالية جديدة — تتحدث الرئيسية والبحث تلقائيًا
